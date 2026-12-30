@@ -51,7 +51,10 @@ android {
             )
 
             // 3. Pasangkan signingConfig yang sudah dibuat
-            signingConfig = signingConfigs.getByName("release")
+            // Tanpa keystore.properties hasil build tidak ditandatangani, tetapi tetap bisa dibuat
+            if (keystorePropertiesFile.exists()) {
+                signingConfig = signingConfigs.getByName("release")
+            }
         }
     }
 
@@ -62,6 +65,14 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
+    }
+
+    // Users can pick a language inside the app, so every language must be installed.
+    // By default Play only delivers the phone's own languages.
+    bundle {
+        language {
+            enableSplit = false
+        }
     }
 
     androidResources {
@@ -97,4 +108,9 @@ dependencies {
     implementation("com.google.firebase:firebase-auth")
     implementation("com.google.firebase:firebase-firestore")
     implementation("com.google.firebase:firebase-analytics")
+
+    // Login dengan Google
+    implementation(libs.androidx.credentials)
+    implementation(libs.androidx.credentials.play.services.auth)
+    implementation(libs.googleid)
 }

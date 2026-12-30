@@ -4,24 +4,22 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.view.inputmethod.EditorInfo
 import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
+import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
+import com.adam.ecolens.AppContainer
 import com.adam.ecolens.R
-import com.adam.ecolens.data.local.SessionManager
-import com.adam.ecolens.data.repository.FirebaseAuthResult
+import com.adam.ecolens.data.auth.GoogleAccountResult
+import com.adam.ecolens.data.repository.AuthResult
 import com.adam.ecolens.databinding.FragmentLoginBinding
 import com.adam.ecolens.ui.ViewModelFactory
+import com.adam.ecolens.util.navigateSafely
+import kotlinx.coroutines.launch
 
-/**
- * Passwordless login screen.
- * The user only enters their display name; Firebase Anonymous Auth
- * generates a unique UID behind the scenes.
- *
- * On subsequent launches, if a session is already stored locally, the
- * fragment skips directly to HomeFragment without showing the form.
- */
+/** Login screen: Google, or email and password. */
 class LoginFragment : Fragment() {
 
     private var _binding: FragmentLoginBinding? = null
@@ -30,9 +28,6 @@ class LoginFragment : Fragment() {
     private val viewModel: LoginViewModel by viewModels {
         ViewModelFactory(requireContext())
     }
-
-    /** Lazily initialised — only needed for the onboarding check. */
-    private val sessionManager by lazy { SessionManager(requireContext()) }
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -46,54 +41,77 @@ class LoginFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        // If an existing session is found, skip straight to Home (or onboarding if not yet done)
-        if (viewModel.isLoggedIn()) {
-            val dest = if (sessionManager.hasCompletedOnboarding())
-                R.id.action_login_to_home
-            else
-                R.id.action_login_to_onboarding
-            findNavController().navigate(dest)
-            return
-        }
-
-        // Trigger anonymous sign-in with the entered name
         binding.btnLogin.setOnClickListener {
-            val name = binding.etUsername.text.toString()
-            viewModel.signInAnonymously(name)
+            viewModel.signInWithEmail(
+                binding.etEmail.text.toString(), binding.etPassword.text.toString()
+            )
+        }
+        binding.etPassword.setOnEditorActionListener { _, actionId, _ ->
+            if (actionId == EditorInfo.IME_ACTION_DONE && binding.btnLogin.isEnabled) {
+                binding.btnLogin.performClick()
+            }
+            false
+        }
+        binding.btnGoogle.setOnClickListener { signInWithGoogle() }
+        binding.btnForgotPassword.setOnClickListener {
+            viewModel.sendPasswordReset(binding.etEmail.text.toString())
+        }
+        binding.tvToRegister.setOnClickListener {
+            findNavController().navigateSafely(R.id.action_login_to_register)
         }
 
-        // Show/hide loading indicator and disable button during sign-in
+        observeViewModel()
+    }
+
+    private fun signInWithGoogle() {
+        binding.btnGoogle.isEnabled = false // One account sheet at a time
+        val googleAuthClient = AppContainer.get(requireContext()).googleAuthClient
+        viewLifecycleOwner.lifecycleScope.launch {
+            val result = googleAuthClient.chooseAccount(requireActivity())
+            binding.btnGoogle.isEnabled = true
+            when (result) {
+                is GoogleAccountResult.Success -> viewModel.signInWithGoogle(result.idToken, result.name)
+                GoogleAccountResult.Unavailable -> viewModel.showMessage(R.string.error_google_unavailable)
+                GoogleAccountResult.Cancelled -> Unit
+            }
+        }
+    }
+
+    private fun observeViewModel() {
         viewModel.isLoading.observe(viewLifecycleOwner) { isLoading ->
             binding.progressBar.visibility = if (isLoading) View.VISIBLE else View.GONE
             binding.btnLogin.isEnabled = !isLoading
+            binding.btnGoogle.isEnabled = !isLoading
+            binding.btnForgotPassword.isEnabled = !isLoading
+            binding.tvToRegister.isEnabled = !isLoading
         }
 
-        // React to the sign-in result
+        viewModel.message.observe(viewLifecycleOwner) { messageResId ->
+            messageResId?.let {
+                Toast.makeText(requireContext(), it, Toast.LENGTH_LONG).show()
+                viewModel.clearMessage()
+            }
+        }
+
         viewModel.loginState.observe(viewLifecycleOwner) { result ->
-            result?.let {
-                when (it) {
-                    is FirebaseAuthResult.Success -> {
-                        Toast.makeText(
-                            requireContext(),
-                            "Selamat datang, ${it.displayName}! 🌿",
-                            Toast.LENGTH_SHORT
-                        ).show()
-                        viewModel.resetState()
-                        if (it.isReturningAccount) {
-                            sessionManager.setOnboardingCompleted()
-                        }
-                        // First login → show onboarding; subsequent logins → go straight to Home
-                        val dest = if (sessionManager.hasCompletedOnboarding())
-                            R.id.action_login_to_home
-                        else
-                            R.id.action_login_to_onboarding
-                        findNavController().navigate(dest)
-                    }
-                    is FirebaseAuthResult.Error -> {
-                        Toast.makeText(requireContext(), it.message, Toast.LENGTH_LONG).show()
-                        viewModel.resetState()
-                    }
+            when (result) {
+                is AuthResult.Success -> {
+                    viewModel.resetState()
+                    Toast.makeText(
+                        requireContext(),
+                        getString(R.string.welcome_user, result.displayName),
+                        Toast.LENGTH_SHORT
+                    ).show()
+                    findNavController().navigateSafely(
+                        if (result.needsOnboarding) R.id.action_login_to_onboarding
+                        else R.id.action_login_to_home
+                    )
                 }
+                is AuthResult.Error -> {
+                    viewModel.resetState()
+                    Toast.makeText(requireContext(), result.messageResId, Toast.LENGTH_LONG).show()
+                }
+                null -> Unit
             }
         }
     }

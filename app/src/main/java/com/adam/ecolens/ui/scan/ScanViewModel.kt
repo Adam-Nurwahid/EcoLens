@@ -1,15 +1,20 @@
 package com.adam.ecolens.ui.scan
 
 import android.graphics.Bitmap
+import android.net.Uri
+import android.util.Log
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.adam.ecolens.R
 import com.adam.ecolens.TFLiteClassifier
 import com.adam.ecolens.data.model.WasteCategory
 import com.adam.ecolens.data.repository.AuthRepository
 import com.adam.ecolens.data.repository.ScanRepository
 import com.adam.ecolens.ml.ImageClassifierHelper
+import com.adam.ecolens.util.ImageLoader
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 
 data class ScanResultUiState(
@@ -25,7 +30,8 @@ data class ScanResultUiState(
 class ScanViewModel(
     private val authRepository: AuthRepository,
     private val scanRepository: ScanRepository,
-    private val imageClassifierHelper: ImageClassifierHelper
+    private val imageClassifierHelper: ImageClassifierHelper,
+    private val imageLoader: ImageLoader
 ) : ViewModel() {
 
     private val _scanResultState = MutableLiveData<ScanResultUiState?>()
@@ -34,37 +40,68 @@ class ScanViewModel(
     private val _isClassifying = MutableLiveData<Boolean>(false)
     val isClassifying: LiveData<Boolean> = _isClassifying
 
-    private val _errorMessage = MutableLiveData<String?>()
-    val errorMessage: LiveData<String?> = _errorMessage
+    /** The photo shown in the preview box, or null for the placeholder. */
+    private val _preview = MutableLiveData<Bitmap?>()
+    val preview: LiveData<Bitmap?> = _preview
 
-    fun processImage(bitmap: Bitmap) {
+    /** String resource of an error to show once; call [clearError] after showing it. */
+    private val _errorMessage = MutableLiveData<Int?>()
+    val errorMessage: LiveData<Int?> = _errorMessage
+
+    fun processImage(uri: Uri) {
+        if (_isClassifying.value == true) return
         _isClassifying.value = true
         _errorMessage.value = null
 
         viewModelScope.launch {
             try {
+                val bitmap = imageLoader.load(uri)
+                _preview.value = bitmap
                 val result = imageClassifierHelper.classifyImage(bitmap)
-                val category = WasteCategory.fromLabel(result.label)
-
                 _scanResultState.value = ScanResultUiState(
                     bitmap = bitmap,
                     result = result,
-                    wasteCategory = category
+                    wasteCategory = WasteCategory.fromLabel(result.label)
                 )
+                saveScan(result)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.w(TAG, "Could not process image", e)
+                _errorMessage.value = R.string.error_process_image
+            } finally {
+                _isClassifying.value = false
+            }
+        }
+    }
 
-                // Save scan to Firestore using Firebase UID
-                val uid = authRepository.getUid() ?: return@launch
+    /**
+     * Runs separately from classification: while offline Firestore only completes the write
+     * once the connection is back, and the result must not wait for that.
+     */
+    private fun saveScan(result: TFLiteClassifier.Result) {
+        val uid = authRepository.getUid() ?: return
+        viewModelScope.launch {
+            try {
                 scanRepository.saveScan(
                     uid = uid,
                     categoryLabel = result.label,
                     confidence = result.confidence
                 )
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
-                _errorMessage.value = "Gagal memproses gambar: ${e.localizedMessage}"
-            } finally {
-                _isClassifying.value = false
+                Log.w(TAG, "Could not save scan", e)
             }
         }
+    }
+
+    fun clearError() {
+        _errorMessage.value = null
+    }
+
+    fun clearPreview() {
+        _preview.value = null
     }
 
     fun resetResult() {
@@ -98,7 +135,7 @@ class ScanViewModel(
         }
     }
 
-    override fun onCleared() {
-        super.onCleared()
+    private companion object {
+        const val TAG = "ScanViewModel"
     }
 }

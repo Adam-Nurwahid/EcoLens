@@ -114,7 +114,7 @@ class QuizPlayFragment : Fragment() {
         viewModel.errorMessage.observe(viewLifecycleOwner) { msg ->
             if (msg != null) {
                 binding.layoutPlayError.visibility = View.VISIBLE
-                binding.tvPlayErrorMessage.text = msg
+                binding.tvPlayErrorMessage.setText(msg)
                 binding.scrollContent.visibility = View.GONE
                 binding.progressBarQuizPlay.visibility = View.GONE
             } else {
@@ -122,10 +122,20 @@ class QuizPlayFragment : Fragment() {
             }
         }
 
-        viewModel.questionProgressText.observe(viewLifecycleOwner) { text ->
-            binding.tvProgress.text = text
-            val currentProgress = text.filter { it.isDigit() }.firstOrNull()?.toString()?.toIntOrNull() ?: 1
-            binding.pbQuestionProgress.progress = currentProgress
+        viewModel.isSaving.observe(viewLifecycleOwner) { isSaving ->
+            if (isSaving) {
+                binding.progressBarQuizPlay.visibility = View.VISIBLE
+                binding.btnSubmit.isEnabled = false
+            } else if (viewModel.isLoading.value != true) {
+                binding.progressBarQuizPlay.visibility = View.GONE
+            }
+        }
+
+        viewModel.questionProgress.observe(viewLifecycleOwner) { progress ->
+            binding.tvProgress.text =
+                getString(R.string.question_progress, progress.current, progress.total)
+            binding.pbQuestionProgress.max = progress.total
+            binding.pbQuestionProgress.progress = progress.current
         }
 
         viewModel.currentQuestion.observe(viewLifecycleOwner) { q ->
@@ -135,7 +145,7 @@ class QuizPlayFragment : Fragment() {
             binding.tvQuestionText.text = q.questionText
             binding.rgOptions.clearCheck()
             binding.cardExplanation.visibility = View.GONE
-            binding.btnSubmit.text = "Periksa Jawaban"
+            binding.btnSubmit.setText(R.string.action_check_answer)
 
             val radioButtons = listOf(
                 binding.rbOption0,
@@ -158,6 +168,10 @@ class QuizPlayFragment : Fragment() {
 
         viewModel.selectedAnswerIndex.observe(viewLifecycleOwner) { selectedIndex ->
             binding.btnSubmit.isEnabled = selectedIndex != null || viewModel.isAnswerSubmitted.value == true
+            // Show the choice again after a rotation
+            if (selectedIndex != null) {
+                (binding.rgOptions.getChildAt(selectedIndex) as? RadioButton)?.isChecked = true
+            }
         }
 
         viewModel.isAnswerSubmitted.observe(viewLifecycleOwner) { isSubmitted ->
@@ -168,10 +182,10 @@ class QuizPlayFragment : Fragment() {
 
                 binding.cardExplanation.visibility = View.VISIBLE
                 if (isCorrect) {
-                    binding.tvAnswerStatus.text = "Jawabanmu Benar! 🎉 (+20 XP)"
+                    binding.tvAnswerStatus.text = getString(R.string.answer_correct, viewModel.pointsPerQuestion())
                     binding.tvAnswerStatus.setTextColor(ContextCompat.getColor(requireContext(), R.color.primary_dark))
                 } else {
-                    binding.tvAnswerStatus.text = "Jawaban Kurang Tepat 😅"
+                    binding.tvAnswerStatus.setText(R.string.answer_wrong)
                     binding.tvAnswerStatus.setTextColor(ContextCompat.getColor(requireContext(), R.color.category_b3))
                 }
                 binding.tvExplanationText.text = q.explanation
@@ -187,13 +201,19 @@ class QuizPlayFragment : Fragment() {
                 }
 
                 // Update button label but auto-advance after delay so user sees feedback.
-                binding.btnSubmit.text = "Lanjut ke Soal Berikutnya →"
-                binding.btnSubmit.isEnabled = true
+                val isLastQuestion = viewModel.questionProgress.value?.let { it.current == it.total } == true
+                binding.btnSubmit.setText(if (isLastQuestion) R.string.action_see_result else R.string.action_next_question)
+                binding.btnSubmit.isEnabled = viewModel.isSaving.value != true
+
+                // On small screens the explanation appears below the fold
+                binding.scrollContent.post {
+                    _binding?.let { it.scrollContent.smoothScrollTo(0, it.cardExplanation.bottom) }
+                }
 
                 // Cancel any previous pending advance, then schedule the new one.
                 autoAdvanceJob?.cancel()
                 autoAdvanceJob = viewLifecycleOwner.lifecycleScope.launch {
-                    delay(1300L)
+                    delay(readingTimeMillis(q.explanation))
                     viewModel.nextQuestion()
                 }
             }
@@ -206,6 +226,10 @@ class QuizPlayFragment : Fragment() {
         }
     }
 
+    /** Longer explanations stay longer, so slower readers can finish them. */
+    private fun readingTimeMillis(text: String): Long =
+        (text.length * 60L).coerceIn(2_000L, 10_000L)
+
     private var resultDialog: AlertDialog? = null
 
     private fun showResultDialog(state: QuizCompletedState) {
@@ -213,7 +237,7 @@ class QuizPlayFragment : Fragment() {
         resultDialog?.dismiss()
 
         val filledStars = "★".repeat(state.correctCount)
-        val emptyStars = "☆".repeat(state.totalQuestions - state.correctCount)
+        val emptyStars = "☆".repeat((state.totalQuestions - state.correctCount).coerceAtLeast(0))
 
         val spannableStars = SpannableStringBuilder(filledStars + emptyStars).apply {
             if (filledStars.isNotEmpty()) {
@@ -237,9 +261,9 @@ class QuizPlayFragment : Fragment() {
         val dialogBinding = DialogQuizResultBinding.inflate(LayoutInflater.from(requireContext()))
 
         dialogBinding.tvDialogStars.text = spannableStars
-        dialogBinding.tvDialogScore.text = "Skor Akhir: ${state.score} / 100"
+        dialogBinding.tvDialogScore.text = getString(R.string.final_score, state.score)
         dialogBinding.tvDialogMessage.text =
-            "${state.correctCount}/${state.totalQuestions} benar \u2022 Selamat! Kamu berhasil menyelesaikan level ini! 🎉"
+            getString(R.string.quiz_result_message, state.correctCount, state.totalQuestions)
 
         resultDialog = AlertDialog.Builder(requireContext())
             .setView(dialogBinding.root)

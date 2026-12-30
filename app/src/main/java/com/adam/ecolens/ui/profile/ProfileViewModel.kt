@@ -32,10 +32,6 @@ class ProfileViewModel(
     private val _isLoading = MutableLiveData<Boolean>(false)
     val isLoading: LiveData<Boolean> = _isLoading
 
-    init {
-        loadProfileData()
-    }
-
     /** Loads all profile-related data from Firestore in one coroutine. */
     fun loadProfileData() {
         val uid = authRepository.getUid() ?: return
@@ -43,7 +39,7 @@ class ProfileViewModel(
         viewModelScope.launch {
             // Fetch profile and scan history concurrently is possible but
             // sequential is simpler and sufficient for this screen
-            _userProfile.value = authRepository.getUserProfile(uid)
+            authRepository.getUserProfile(uid)?.let { _userProfile.value = it }
             val history = scanRepository.getScanHistory(uid)
             _scanHistory.value = history
             _categoryStats.value = scanRepository.computeCategoryStats(history)
@@ -52,6 +48,6 @@ class ProfileViewModel(
     }
 
     fun logout() {
-        authRepository.logout()
+        viewModelScope.launch { authRepository.logout() }
     }
 }

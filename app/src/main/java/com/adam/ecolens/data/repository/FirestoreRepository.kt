@@ -7,10 +7,14 @@ import com.adam.ecolens.data.model.QuizScore
 import com.adam.ecolens.data.model.ScanRecord
 import com.adam.ecolens.data.model.UserProfile
 import com.google.firebase.Timestamp
+import com.google.firebase.firestore.DocumentSnapshot
 import com.google.firebase.firestore.FieldValue
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.Query
 import com.google.firebase.firestore.SetOptions
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.tasks.await
 
 /**
@@ -33,50 +37,87 @@ class FirestoreRepository {
     // -----------------------------------------------------------------------
 
     /**
-     * Creates or updates the users/{uid} document.
-     * First login → full document created with defaults.
-     * Returning login → only [name] is updated (preserves points, level, etc.)
+     * Creates users/{uid} on the first login; later logins leave it unchanged.
+     *
+     * @return true if this user has already completed the onboarding survey.
+     * @throws Exception if Firestore cannot be reached.
      */
-    suspend fun createOrUpdateUser(uid: String, name: String) {
+    suspend fun ensureUser(uid: String, name: String): Boolean {
         val userRef = db.collection("users").document(uid)
         val snapshot = userRef.get().await()
-
-        if (!snapshot.exists()) {
-            // First login — initialise all fields
-            val newProfile = hashMapOf(
+        if (snapshot.exists()) {
+            return snapshot.getBoolean("onboardingCompleted") == true
+        }
+        userRef.set(
+            hashMapOf(
+                "ownerUid" to uid, // Missing on accounts of the old name-only login
                 "name" to name,
                 "totalPoints" to 0,
                 "unlockedLevel" to 1,
                 "createdAt" to Timestamp.now()
             )
-            userRef.set(newProfile).await()
-        } else {
-            // Returning user — only refresh display name
-            userRef.set(mapOf("name" to name), SetOptions.merge()).await()
-        }
+        ).await()
+        return false
     }
 
-    suspend fun findUidByName(name: String): String? {
-        return try {
-            val snapshot = db.collection("users")
-                .whereEqualTo("name", name)
-                .limit(1)
-                .get()
-                .await()
-            snapshot.documents.firstOrNull()?.id
-        } catch (e: Exception) {
-            null
+    /**
+     * Adds the progress of the old name-only account [legacyId] to [uid].
+     *
+     * The old documents are kept. The old account is marked with `migratedTo`, in the same batch
+     * that adds its points, so it can only be moved once. If anything fails before that batch,
+     * calling this again is safe: scans keep their document ID and are simply overwritten.
+     *
+     * @return true if progress was moved, false if there was nothing left to move.
+     */
+    suspend fun migrateLegacyUser(legacyId: String, uid: String): Boolean {
+        val legacyRef = db.collection("users").document(legacyId)
+        val legacy = legacyRef.get().await()
+        if (!legacy.exists() || legacy.contains("migratedTo") || legacy.contains("ownerUid")) return false
+
+        val userRef = db.collection("users").document(uid)
+        val scans = legacyRef.collection("scanHistory").get().await().documents
+        scans.chunked(400).forEach { chunk ->
+            db.runBatch { batch ->
+                chunk.forEach { scan ->
+                    scan.data?.let { batch.set(userRef.collection("scanHistory").document(scan.id), it) }
+                }
+            }.await()
         }
+
+        val legacyScores = legacyRef.collection("quizScores").get().await().documents
+        val currentScores = userRef.collection("quizScores").get().await().documents.associateBy { it.id }
+        val currentLevel = userRef.get().await().getLong("unlockedLevel") ?: 1L
+
+        db.runBatch { batch ->
+            legacyScores.forEach { old ->
+                val currentScore = currentScores[old.id]?.getLong("score") ?: -1L
+                if ((old.getLong("score") ?: 0L) > currentScore) {
+                    old.data?.let { batch.set(userRef.collection("quizScores").document(old.id), it) }
+                }
+            }
+            batch.set(
+                userRef,
+                mapOf(
+                    "totalPoints" to FieldValue.increment(legacy.getLong("totalPoints") ?: 0L),
+                    "unlockedLevel" to maxOf(currentLevel, legacy.getLong("unlockedLevel") ?: 1L),
+                    "onboardingCompleted" to true
+                ),
+                SetOptions.merge()
+            )
+            batch.set(legacyRef, mapOf("migratedTo" to uid), SetOptions.merge())
+        }.await()
+        return true
     }
 
     suspend fun saveOnboardingResult(uid: String, answers: List<String>, bonusPoints: Int) {
         val userRef = db.collection("users").document(uid)
-        userRef.update(
+        userRef.set(
             mapOf(
                 "onboardingAnswers" to answers,
                 "onboardingCompleted" to true,
                 "totalPoints" to FieldValue.increment(bonusPoints.toLong())
-            )
+            ),
+            SetOptions.merge()
         ).await()
     }
     /**
@@ -92,13 +133,7 @@ class FirestoreRepository {
         }
     }
 
-    suspend fun userExists(uid: String): Boolean {
-        return try {
-            db.collection("users").document(uid).get().await().exists()
-        } catch (e: Exception) {
-            false
-        }
-    }
+
     // -----------------------------------------------------------------------
     // Scan History
     // -----------------------------------------------------------------------
@@ -122,7 +157,11 @@ class FirestoreRepository {
 
         db.runBatch { batch ->
             batch.set(scanRef, data)
-            batch.update(userRef, "totalPoints", FieldValue.increment(pointsPerScan.toLong()))
+            batch.set(
+                userRef,
+                mapOf("totalPoints" to FieldValue.increment(pointsPerScan.toLong())),
+                SetOptions.merge()
+            )
         }.await()
     }
 
@@ -176,21 +215,6 @@ class FirestoreRepository {
         }
     }
 
-    /**
-     * Returns the total number of scans for [uid].
-     */
-    suspend fun getScanCount(uid: String): Int {
-        return try {
-            val snapshot = db.collection("users").document(uid)
-                .collection("scanHistory")
-                .get()
-                .await()
-            snapshot.size()
-        } catch (e: Exception) {
-            0
-        }
-    }
-
     // -----------------------------------------------------------------------
     // Quiz Scores
     // -----------------------------------------------------------------------
@@ -203,7 +227,8 @@ class FirestoreRepository {
      * - Keeps the BEST attempt (highest [correctCount]) across multiple tries.
      * - [stars] is written as the same value as [correctCount] for backward-compat.
      * - Atomically increments totalPoints by [pointsEarned].
-     * - Unlocks the next level simply by completing (no score threshold needed).
+     * - Unlocks level [levelId] + 1 simply by completing (no score threshold needed).
+     *   Replaying a level that was already completed does not unlock anything further.
      */
     suspend fun saveQuizScore(
         uid: String,
@@ -224,12 +249,19 @@ class FirestoreRepository {
             null
         }
 
+        // Null when it cannot be read; then the unlock state is left untouched
+        val unlockedLevel = try {
+            userRef.get().await().getLong("unlockedLevel") ?: 1L
+        } catch (e: Exception) {
+            null
+        }
+
         val bestScore = maxOf(existing?.score ?: 0, score)
-        // Keep the attempt with the highest correctCount (best stars)
-        val bestCorrectCount = maxOf(existing?.correctCount ?: existing?.stars ?: 0, correctCount)
-        // totalQuestions should be consistent for the same level; use the current value
+        // Old documents only have "stars"
+        val previousCorrect = maxOf(existing?.correctCount ?: 0, existing?.stars ?: 0)
+        val bestCorrectCount = maxOf(previousCorrect, correctCount)
         val bestTotalQuestions = if (bestCorrectCount == correctCount) totalQuestions
-                                 else existing?.totalQuestions ?: totalQuestions
+                                 else maxOf(existing?.totalQuestions ?: 0, bestCorrectCount)
 
         val scoreData = hashMapOf(
             "levelId" to levelId,
@@ -240,15 +272,18 @@ class FirestoreRepository {
             "completedAt" to Timestamp.now()
         )
 
-        // Batch: upsert score + increment totalPoints on user doc
+        val userUpdates = hashMapOf<String, Any>(
+            "totalPoints" to FieldValue.increment(pointsEarned.toLong())
+        )
+        val nextLevel = levelId + 1
+        if (nextLevel <= totalLevels && unlockedLevel != null && unlockedLevel < nextLevel) {
+            userUpdates["unlockedLevel"] = nextLevel
+        }
+
+        // Batch: upsert score + user doc changes succeed or fail together
         db.runBatch { batch ->
             batch.set(scoreRef, scoreData)
-            batch.update(userRef, "totalPoints", FieldValue.increment(pointsEarned.toLong()))
-
-            // Unlock next level on completion (no score threshold) — but don't exceed last level
-            if (levelId < totalLevels) {
-                batch.update(userRef, "unlockedLevel", FieldValue.increment(1))
-            }
+            batch.set(userRef, userUpdates, SetOptions.merge())
         }.await()
     }
 
@@ -287,7 +322,11 @@ class FirestoreRepository {
 
         db.runBatch { batch ->
             batch.set(activitiesRef.document(), activityData)
-            batch.update(userRef, "totalPoints", FieldValue.increment(points.toLong()))
+            batch.set(
+                userRef,
+                mapOf("totalPoints" to FieldValue.increment(points.toLong())),
+                SetOptions.merge()
+            )
         }.await()
     }
 
@@ -341,10 +380,10 @@ class FirestoreRepository {
         return try {
             val snapshot = db.collection("users")
                 .orderBy("totalPoints", Query.Direction.DESCENDING)
-                .limit(10)
+                .limit(50) // Some may be old accounts whose points were moved
                 .get()
                 .await()
-            snapshot.documents.map { doc ->
+            snapshot.documents.filterNot { it.contains("migratedTo") }.take(10).map { doc ->
                 val profile = doc.toObject(UserProfile::class.java) ?: UserProfile()
                 LeaderboardEntry(uid = doc.id, profile = profile)
             }
@@ -412,37 +451,66 @@ class FirestoreRepository {
      *   quiz_levels/{levelId}               ← level metadata
      *   quiz_levels/{levelId}/questions/{q} ← question documents
      *
+     * The base fields are in Indonesian. Optional translated fields carry a language suffix
+     * (e.g. `title_en`, `options_es`); the lookup order is [language] → English → base field.
+     *
      * Does NOT apply per-user unlock/star state — that is layered on in [QuizRepository.getLevels].
-     * Exceptions propagate to the caller; wrap in try/catch at the ViewModel layer.
+     * Exceptions propagate to the caller.
      */
-    suspend fun getQuizLevelsFromFirestore(): List<QuizLevel> {
+    suspend fun getQuizLevelsFromFirestore(language: String): List<QuizLevel> = coroutineScope {
+        val languages = when (language) {
+            "id", "in" -> emptyList()
+            "en" -> listOf("en")
+            else -> listOf(language, "en")
+        }
+
         val levelsSnapshot = db.collection("quiz_levels")
             .orderBy("levelId", Query.Direction.ASCENDING)
             .get()
             .await()
 
-        return levelsSnapshot.documents.map { levelDoc ->
-            val levelId = (levelDoc.getLong("levelId") ?: 0L).toInt()
-            val title = levelDoc.getString("title") ?: ""
-            val subtitle = levelDoc.getString("subtitle") ?: ""
+        levelsSnapshot.documents.map { levelDoc ->
+            async {
+                val questionsSnapshot = levelDoc.reference
+                    .collection("questions")
+                    .orderBy("order", Query.Direction.ASCENDING)
+                    .get()
+                    .await()
 
-            val questionsSnapshot = levelDoc.reference
-                .collection("questions")
-                .orderBy("order", Query.Direction.ASCENDING)
-                .get()
-                .await()
-
-            val questions = questionsSnapshot.documents.mapNotNull { qDoc ->
-                qDoc.toObject(Question::class.java)
+                QuizLevel(
+                    levelId = (levelDoc.getLong("levelId") ?: 0L).toInt(),
+                    title = levelDoc.localizedString("title", languages),
+                    subtitle = levelDoc.localizedString("subtitle", languages),
+                    questions = questionsSnapshot.documents.mapNotNull { it.toQuestion(languages) }
+                )
             }
+        }.awaitAll()
+    }
 
-            QuizLevel(
-                levelId = levelId,
-                title = title,
-                subtitle = subtitle,
-                questions = questions
-            )
+    private fun DocumentSnapshot.toQuestion(languages: List<String>): Question? {
+        val base = toObject(Question::class.java) ?: return null
+        return base.copy(
+            questionText = localizedString("questionText", languages),
+            options = localizedOptions(base.options, languages),
+            explanation = localizedString("explanation", languages)
+        )
+    }
+
+    private fun DocumentSnapshot.localizedString(field: String, languages: List<String>): String {
+        for (lang in languages) {
+            val text = getString("${field}_$lang")
+            if (!text.isNullOrBlank()) return text
         }
+        return getString(field).orEmpty()
+    }
+
+    /** A translation is only used if it is complete, so correctAnswerIndex stays valid. */
+    private fun DocumentSnapshot.localizedOptions(base: List<String>, languages: List<String>): List<String> {
+        for (lang in languages) {
+            val options = (get("options_$lang") as? List<*>)?.filterIsInstance<String>()
+            if (options != null && options.size == base.size) return options
+        }
+        return base
     }
 }
 

@@ -22,7 +22,6 @@ class DonutChartView @JvmOverloads constructor(
 
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
-        strokeWidth = 36f
     }
 
     private val rectF = RectF()
@@ -40,10 +39,13 @@ class DonutChartView @JvmOverloads constructor(
         val size = minOf(width, height)
         if (size <= 0) return
 
-        val stroke = 36f
+        // Relative to the view, so the ring looks the same on every screen density
+        val stroke = size * 0.12f
         paint.strokeWidth = stroke
-        val margin = stroke / 2f + 10f
-        rectF.set(margin, margin, size - margin, size - margin)
+        val inset = stroke / 2f + size * 0.03f
+        val left = (width - size) / 2f
+        val top = (height - size) / 2f
+        rectF.set(left + inset, top + inset, left + size - inset, top + size - inset)
 
         val totalCount = stats.sumOf { it.count }
 

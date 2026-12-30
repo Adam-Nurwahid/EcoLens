@@ -18,13 +18,16 @@
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:padding="20dp">
+            android:paddingStart="@dimen/screen_padding_horizontal"
+            android:paddingEnd="@dimen/screen_padding_horizontal"
+            android:paddingTop="@dimen/screen_padding_vertical"
+            android:paddingBottom="@dimen/screen_padding_vertical">
 
             <TextView
                 android:id="@+id/tvProgress"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Soal 1 dari 5"
+                tools:text="Soal 1 dari 5"
                 android:textColor="@color/primary"
                 android:textSize="14sp"
                 android:textStyle="bold"
@@ -37,8 +40,6 @@
                 android:layout_width="0dp"
                 android:layout_height="8dp"
                 android:layout_marginTop="8dp"
-                android:max="5"
-                android:progress="1"
                 android:progressDrawable="@drawable/bg_progress_bar"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
@@ -150,7 +151,7 @@
                         android:id="@+id/tvAnswerStatus"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Benar! 🎉"
+                        tools:text="Benar! 🎉"
                         android:textColor="@color/primary_dark"
                         android:textSize="16sp"
                         android:textStyle="bold" />
@@ -170,13 +171,14 @@
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnSubmit"
                 android:layout_width="0dp"
-                android:layout_height="54dp"
+                android:layout_height="wrap_content"
+                android:minHeight="54dp"
                 android:layout_marginTop="24dp"
-                android:text="Periksa Jawaban"
+                android:text="@string/action_check_answer"
                 android:textSize="16sp"
                 android:textStyle="bold"
                 app:cornerRadius="14dp"
-                app:backgroundTint="@color/primary"
+                app:backgroundTint="@color/button_primary"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/cardExplanation" />
@@ -226,14 +228,16 @@
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnPlayRetry"
             android:layout_width="wrap_content"
-            android:layout_height="48dp"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
             android:layout_marginTop="20dp"
-            android:paddingHorizontal="32dp"
-            android:text="Coba Lagi 🔄"
+            android:paddingStart="32dp"
+            android:paddingEnd="32dp"
+            android:text="@string/action_retry"
             android:textSize="15sp"
             android:textStyle="bold"
             app:cornerRadius="14dp"
-            app:backgroundTint="@color/primary" />
+            app:backgroundTint="@color/button_primary" />
 
     </LinearLayout>
 

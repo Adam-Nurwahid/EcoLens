@@ -1,9 +1,11 @@
 package com.adam.ecolens
 
 import android.os.Bundle
-import android.util.Log
 import android.view.View
+import androidx.annotation.IdRes
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.navigation.NavOptions
 import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.ui.setupWithNavController
@@ -13,30 +15,18 @@ import com.adam.ecolens.databinding.ActivityMainBinding
 class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
-    private lateinit var sessionManager: SessionManager
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
-
-        sessionManager = SessionManager(this)
+        applyWindowInsets()
 
         val navHostFragment = supportFragmentManager.findFragmentById(R.id.nav_host_fragment) as NavHostFragment
         val navController = navHostFragment.navController
 
         // Link BottomNavigationView with Navigation Controller
         binding.bottomNavView.setupWithNavController(navController)
-
-        // DEBUG: trace every destination change to diagnose back stack issues
-        navController.addOnDestinationChangedListener { _, destination, _ ->
-            val name = try {
-                resources.getResourceEntryName(destination.id)
-            } catch (e: Exception) {
-                destination.id.toString()
-            }
-            Log.d("NavDebug", "→ Navigated to: $name (id=${destination.id})")
-        }
 
         // Control bottom nav visibility based on destination
         navController.addOnDestinationChangedListener { _, destination, _ ->
@@ -53,12 +43,46 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
-        // Check login session on startup — pop entire back stack so Login is the sole root
-        if (!sessionManager.isLoggedIn()) {
-            val navOptions = NavOptions.Builder()
-                .setPopUpTo(R.id.nav_graph, true)
-                .build()
-            navController.navigate(R.id.loginFragment, null, navOptions)
+        // Only on a fresh start: after a rotation or language change the NavController
+        // restores its own back stack.
+        if (savedInstanceState == null) {
+            firstDestination()?.let { destinationId ->
+                // Pop the entire back stack so this screen is the sole root
+                val navOptions = NavOptions.Builder()
+                    .setPopUpTo(R.id.nav_graph, true)
+                    .build()
+                navController.navigate(destinationId, null, navOptions)
+            }
+        }
+    }
+
+    /** The screen to show instead of Home, or null if the user can go straight to Home. */
+    @IdRes
+    private fun firstDestination(): Int? {
+        val sessionManager = SessionManager(this)
+        sessionManager.retireLegacySession()
+        return when {
+            !AppContainer.get(this).authRepository.isLoggedIn() -> R.id.loginFragment
+            !sessionManager.hasCompletedOnboarding() -> R.id.onboardingFragment
+            else -> null
+        }
+    }
+
+    /** Switches tab exactly as if the user had tapped it, so the back stack stays consistent. */
+    fun openTab(@IdRes itemId: Int) {
+        binding.bottomNavView.selectedItemId = itemId
+    }
+
+    /** Keeps content clear of system bars, camera cutouts and the keyboard (Android 15+ is edge-to-edge). */
+    private fun applyWindowInsets() {
+        ViewCompat.setOnApplyWindowInsetsListener(binding.container) { view, insets ->
+            val safe = insets.getInsets(
+                WindowInsetsCompat.Type.systemBars() or
+                    WindowInsetsCompat.Type.displayCutout() or
+                    WindowInsetsCompat.Type.ime()
+            )
+            view.setPadding(safe.left, safe.top, safe.right, safe.bottom)
+            WindowInsetsCompat.CONSUMED
         }
     }
 }

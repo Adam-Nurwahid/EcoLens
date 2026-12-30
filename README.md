@@ -66,7 +66,9 @@ Berikut adalah tampilan antarmuka (UI) dari aplikasi **EcoLens** beserta penjela
 - 📜 **Scan History & Tracking**: Log classification results, confidence scores, and timestamps to track waste management habits over time.
 - 📚 **Eco Learn Hub**: Interactive guides and educational content on waste recycling, composting, and hazardous waste disposal.
 - 🎯 **Eco Quiz & Gamification**: Challenge environmental knowledge with quizzes, earn scores, and track progress.
-- 👤 **Local Account & Session Management**: Secure user authentication and user session persistence backed by Room SQLite Database.
+- 👤 **Accounts**: Sign in with Google or email and password through Firebase Authentication. Setup: [docs/LoginSetup.md](docs/LoginSetup.md).
+- 🌍 **Multi-language**: English, Indonesian, Spanish and Arabic (right-to-left), following the phone language or chosen in Profile → Language.
+- 📱 **Responsive**: Adapts to small phones, large phones, landscape, foldables, tablets and large system fonts.
 - 🎨 **Modern Material 3 UI**: Clean, intuitive UI built using ViewBinding, Navigation Fragments, and Material Design guidelines.
 
 ---
@@ -155,6 +157,14 @@ EcoLens/
 ├── settings.gradle.kts                           # Module settings & dependency repositories
 └── README.md                                     # Project Documentation
 ```
+
+---
+
+## 🌍 Adding a Language
+
+1. Copy `app/src/main/res/values/strings.xml` (English, the fallback) to `values-<language>/` and translate it.
+2. Add the language to `res/xml/locales_config.xml` and to `LANGUAGES` in `ProfileFragment.kt`.
+3. Quiz questions live in Firestore; see [docs/QuizLocalization.md](docs/QuizLocalization.md).
 
 ---
 

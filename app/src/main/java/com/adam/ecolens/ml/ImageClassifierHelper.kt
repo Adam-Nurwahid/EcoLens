@@ -6,15 +6,12 @@ import com.adam.ecolens.TFLiteClassifier
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
+/** Lives as long as the app, so the model is loaded once, on first use, off the main thread. */
 class ImageClassifierHelper(context: Context) {
 
-    private val classifier: TFLiteClassifier = TFLiteClassifier(context)
+    private val classifier by lazy { TFLiteClassifier(context.applicationContext) }
 
     suspend fun classifyImage(bitmap: Bitmap): TFLiteClassifier.Result = withContext(Dispatchers.Default) {
         classifier.classify(bitmap)
-    }
-
-    fun close() {
-        classifier.close()
     }
 }

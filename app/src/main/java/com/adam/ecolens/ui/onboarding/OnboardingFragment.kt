@@ -6,6 +6,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.Toast
+import androidx.annotation.ArrayRes
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
@@ -14,6 +15,7 @@ import com.adam.ecolens.R
 import com.adam.ecolens.data.local.SessionManager
 import com.adam.ecolens.databinding.FragmentOnboardingBinding
 import com.adam.ecolens.ui.ViewModelFactory
+import com.adam.ecolens.util.navigateSafely
 import com.google.android.material.button.MaterialButton
 
 /**
@@ -23,9 +25,7 @@ import com.google.android.material.button.MaterialButton
  * knowledge about waste and recycling. Answers and the completion flag are
  * persisted via [SessionManager] (SharedPreferences) before navigating to Home.
  *
- * No ViewModel is needed: all state is local to this fragment because the data
- * only needs to survive a single session transition, not configuration changes
- * that would require the user to redo the survey.
+ * Survey progress is kept in this fragment and saved across configuration changes.
  */
 class OnboardingFragment : Fragment() {
 
@@ -34,52 +34,54 @@ class OnboardingFragment : Fragment() {
 
     private lateinit var sessionManager: SessionManager
 
-    // ---------------------------------------------------------------------------
-    // Survey definition — 5 questions with 3 options each (Bahasa Indonesia)
-    // ---------------------------------------------------------------------------
-    private data class Question(val text: String, val options: List<String>)
+    /**
+     * One survey question. Texts come from resources; [storedAnswers] are the labels saved to
+     * Firestore. They stay the same in every UI language so that results can be compared,
+     * and match what earlier app versions saved.
+     */
+    private class Question(
+        @ArrayRes val optionsResId: Int,
+        val storedAnswers: List<String>,
+        val points: List<Int>
+    )
 
+    // Q1–Q4 rate knowledge (most knowledgeable option = most points); Q5 is only a preference.
     private val questions = listOf(
         Question(
-            "Apakah kamu tahu perbedaan sampah organik dan anorganik?",
-            listOf("✅  Ya, tahu", "🤔  Kurang yakin", "❌  Belum tahu")
+            R.array.onboarding_options_1,
+            listOf("✅  Ya, tahu", "🤔  Kurang yakin", "❌  Belum tahu"),
+            listOf(10, 5, 2)
         ),
         Question(
-            "Apakah kamu sudah terbiasa memilah sampah di rumah?",
-            listOf("✅  Selalu", "🔄  Kadang-kadang", "❌  Belum pernah")
+            R.array.onboarding_options_2,
+            listOf("✅  Selalu", "🔄  Kadang-kadang", "❌  Belum pernah"),
+            listOf(10, 5, 2)
         ),
         Question(
-            "Seberapa sering kamu mendaur ulang sampah?",
-            listOf("✅  Sering", "🔄  Jarang", "❌  Tidak pernah")
+            R.array.onboarding_options_3,
+            listOf("✅  Sering", "🔄  Jarang", "❌  Tidak pernah"),
+            listOf(10, 5, 2)
         ),
         Question(
-            "Apakah kamu tahu cara menangani sampah B3 (berbahaya)?",
-            listOf("✅  Ya, tahu", "🤔  Pernah dengar", "❌  Belum tahu")
+            R.array.onboarding_options_4,
+            listOf("✅  Ya, tahu", "🤔  Pernah dengar", "❌  Belum tahu"),
+            listOf(10, 5, 2)
         ),
         Question(
-            "Apa tujuanmu menggunakan EcoLens?",
-            listOf("📚  Belajar tentang lingkungan", "🔍  Mengidentifikasi sampah", "🎮  Bermain kuis")
+            R.array.onboarding_options_5,
+            listOf("📚  Belajar tentang lingkungan", "🔍  Mengidentifikasi sampah", "🎮  Bermain kuis"),
+            listOf(5, 5, 5)
         )
     )
 
     private var currentStep = 0
-    private val selectedAnswers = MutableList(questions.size) { "" }
+    /** Index of the chosen option per question, or [NO_ANSWER]. */
+    private var selectedOptions = IntArray(questions.size) { NO_ANSWER }
     private val viewModel: OnboardingViewModel by viewModels { ViewModelFactory(requireContext()) }
 
-    // Poin per opsi (index sesuai urutan `options`). Q1–Q4 menilai pemahaman
-// (opsi paling paham = poin terbesar); Q5 cuma preferensi → poin rata.
-    private val pointsPerQuestion = listOf(
-        listOf(10, 5, 2),
-        listOf(10, 5, 2),
-        listOf(10, 5, 2),
-        listOf(10, 5, 2),
-        listOf(5, 5, 5)
-    )
     // ---------------------------------------------------------------------------
     // Lifecycle
     // ---------------------------------------------------------------------------
-
-
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -97,9 +99,7 @@ class OnboardingFragment : Fragment() {
         // Restore state after configuration change
         savedInstanceState?.let {
             currentStep = it.getInt(STATE_STEP, 0)
-            it.getStringArray(STATE_ANSWERS)?.forEachIndexed { i, ans ->
-                selectedAnswers[i] = ans
-            }
+            it.getIntArray(STATE_ANSWERS)?.let { saved -> selectedOptions = saved }
         }
 
         renderStep()
@@ -111,7 +111,7 @@ class OnboardingFragment : Fragment() {
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         outState.putInt(STATE_STEP, currentStep)
-        outState.putStringArray(STATE_ANSWERS, selectedAnswers.toTypedArray())
+        outState.putIntArray(STATE_ANSWERS, selectedOptions)
     }
 
     override fun onDestroyView() {
@@ -131,40 +131,34 @@ class OnboardingFragment : Fragment() {
         // Progress bar
         binding.progressIndicator.max = total
         binding.progressIndicator.progress = stepNumber
-        binding.tvStepCounter.text = "Pertanyaan $stepNumber dari $total"
+        binding.tvStepCounter.text = getString(R.string.onboarding_step, stepNumber, total)
 
         // Question text
-        binding.tvQuestion.text = question.text
+        binding.tvQuestion.text = resources.getStringArray(R.array.onboarding_questions)[currentStep]
 
         // Rebuild answer buttons dynamically
         binding.optionsContainer.removeAllViews()
-        question.options.forEachIndexed { index, optionText ->
-            val btn = buildOptionButton(optionText, index == getSelectedOptionIndex())
+        resources.getStringArray(question.optionsResId).forEachIndexed { index, optionText ->
+            val btn = buildOptionButton(index, optionText, index == selectedOptions[currentStep])
             binding.optionsContainer.addView(btn)
         }
 
         // Next / Finish button label
         val isLastStep = currentStep == total - 1
-        binding.btnNext.text = if (isLastStep) "Mulai Belajar 🌿" else "Lanjut  →"
-        binding.btnNext.isEnabled = selectedAnswers[currentStep].isNotEmpty()
+        binding.btnNext.setText(if (isLastStep) R.string.action_start_learning else R.string.action_next)
+        binding.btnNext.isEnabled = selectedOptions[currentStep] != NO_ANSWER
 
         // On last step, hide skip link (the "Mulai Belajar" button already advances)
         binding.tvSkip.visibility = if (isLastStep) View.INVISIBLE else View.VISIBLE
     }
 
-    private fun getSelectedOptionIndex(): Int {
-        val current = selectedAnswers[currentStep]
-        if (current.isEmpty()) return -1
-        return questions[currentStep].options.indexOf(current)
-    }
-
-    private fun buildOptionButton(label: String, isSelected: Boolean): MaterialButton {
+    private fun buildOptionButton(index: Int, label: String, isSelected: Boolean): MaterialButton {
         val context = requireContext()
         val btn = MaterialButton(context, null, com.google.android.material.R.attr.materialButtonOutlinedStyle).apply {
             text = label
             textSize = 14f
             isAllCaps = false
-            strokeWidth = 2
+            strokeWidth = resources.getDimensionPixelSize(R.dimen.option_stroke_width)
             val params = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT
@@ -192,7 +186,7 @@ class OnboardingFragment : Fragment() {
             }
         }
         btn.setOnClickListener {
-            selectedAnswers[currentStep] = label
+            selectedOptions[currentStep] = index
             renderStep()
         }
         return btn
@@ -210,24 +204,24 @@ class OnboardingFragment : Fragment() {
             finishOnboarding()
         }
     }
-    private fun calculateBonusPoints(): Int =
-        selectedAnswers.mapIndexed { qIndex, answer ->
-            val optionIndex = questions[qIndex].options.indexOf(answer)
-            if (optionIndex >= 0) pointsPerQuestion[qIndex][optionIndex] else 0
-        }.sum()
 
     private fun finishOnboarding() {
-        val answers = selectedAnswers.joinToString("|")
-        val bonusPoints = calculateBonusPoints()
+        val answers = questions.mapIndexed { i, q -> q.storedAnswers.getOrElse(selectedOptions[i]) { "" } }
+        val bonusPoints = questions.mapIndexed { i, q -> q.points.getOrElse(selectedOptions[i]) { 0 } }.sum()
 
-        sessionManager.setOnboardingCompleted(answers)
-        viewModel.submitOnboarding(selectedAnswers.toList(), bonusPoints)
-
-        Toast.makeText(requireContext(), "+$bonusPoints poin bonus dari survey! 🎉", Toast.LENGTH_SHORT).show()
-        findNavController().navigate(R.id.action_onboarding_to_home)
+        // Award the bonus once, even if a second tap arrives while the screen is closing
+        if (!sessionManager.hasCompletedOnboarding()) {
+            sessionManager.setOnboardingCompleted(answers.joinToString("|"))
+            viewModel.submitOnboarding(answers, bonusPoints)
+            if (bonusPoints > 0) {
+                Toast.makeText(requireContext(), getString(R.string.onboarding_bonus, bonusPoints), Toast.LENGTH_SHORT).show()
+            }
+        }
+        findNavController().navigateSafely(R.id.action_onboarding_to_home)
     }
 
     companion object {
+        private const val NO_ANSWER = -1
         private const val STATE_STEP = "onboarding_step"
         private const val STATE_ANSWERS = "onboarding_answers"
     }

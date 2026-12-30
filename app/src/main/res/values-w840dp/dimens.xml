@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Large tablets and very wide windows: keep lines of text readable -->
+    <dimen name="screen_padding_horizontal">128dp</dimen>
+</resources>

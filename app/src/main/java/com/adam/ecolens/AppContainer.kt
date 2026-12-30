@@ -1,0 +1,51 @@
+package com.adam.ecolens
+
+import android.content.Context
+import androidx.appcompat.app.AppCompatDelegate
+import com.adam.ecolens.data.auth.GoogleAuthClient
+import com.adam.ecolens.data.local.AppDatabase
+import com.adam.ecolens.data.local.SessionManager
+import com.adam.ecolens.data.repository.AuthRepository
+import com.adam.ecolens.data.repository.EducationRepository
+import com.adam.ecolens.data.repository.FirestoreRepository
+import com.adam.ecolens.data.repository.QuizRepository
+import com.adam.ecolens.data.repository.ScanRepository
+import com.adam.ecolens.ml.ImageClassifierHelper
+import com.adam.ecolens.util.ImageLoader
+import java.util.Locale
+
+/**
+ * App-wide singletons. Sharing them keeps one TFLite interpreter in memory and lets the
+ * quiz question cache survive between screens.
+ */
+class AppContainer private constructor(private val appContext: Context) {
+
+    private val db by lazy { AppDatabase.getDatabase(appContext) }
+    private val sessionManager by lazy { SessionManager(appContext) }
+    private val firestoreRepository by lazy { FirestoreRepository() }
+
+    val googleAuthClient by lazy { GoogleAuthClient(appContext) }
+    val authRepository by lazy {
+        AuthRepository(sessionManager, firestoreRepository, googleAuthClient) { currentLanguage() }
+    }
+    val scanRepository by lazy { ScanRepository(firestoreRepository, db.scanFeedbackDao()) }
+    val quizRepository by lazy { QuizRepository(firestoreRepository) { currentLanguage() } }
+    val educationRepository by lazy { EducationRepository() }
+    val imageClassifierHelper by lazy { ImageClassifierHelper(appContext) }
+    val imageLoader by lazy { ImageLoader(appContext) }
+
+    private fun currentLanguage(): String {
+        val locale = AppCompatDelegate.getApplicationLocales().get(0) ?: Locale.getDefault()
+        return locale.language
+    }
+
+    companion object {
+        @Volatile
+        private var instance: AppContainer? = null
+
+        fun get(context: Context): AppContainer =
+            instance ?: synchronized(this) {
+                instance ?: AppContainer(context.applicationContext).also { instance = it }
+            }
+    }
+}

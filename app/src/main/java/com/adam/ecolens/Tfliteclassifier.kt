@@ -37,7 +37,7 @@ class TFLiteClassifier(context: Context) {
     init {
         val model = loadModelFile(context, MODEL_FILE)
         val options = Interpreter.Options().apply {
-            setNumThreads(4)
+            setNumThreads(Runtime.getRuntime().availableProcessors().coerceIn(1, 4))
         }
         interpreter = Interpreter(model, options)
 
@@ -47,14 +47,14 @@ class TFLiteClassifier(context: Context) {
     }
 
     private fun loadModelFile(context: Context, fileName: String): ByteBuffer {
-        val fd = context.assets.openFd(fileName)
-        FileInputStream(fd.fileDescriptor).use { input ->
-            val channel = input.channel
-            return channel.map(
-                FileChannel.MapMode.READ_ONLY,
-                fd.startOffset,
-                fd.declaredLength
-            )
+        return context.assets.openFd(fileName).use { fd ->
+            FileInputStream(fd.fileDescriptor).use { input ->
+                input.channel.map(
+                    FileChannel.MapMode.READ_ONLY,
+                    fd.startOffset,
+                    fd.declaredLength
+                )
+            }
         }
     }
 
@@ -87,8 +87,9 @@ class TFLiteClassifier(context: Context) {
 
     /**
      * Jalankan inference. Sebaiknya dipanggil dari background thread/coroutine,
-     * jangan di main thread.
+     * jangan di main thread. Interpreter tidak thread-safe, jadi dijalankan satu per satu.
      */
+    @Synchronized
     fun classify(bitmap: Bitmap): Result {
         val inputBuffer = bitmapToInputBuffer(bitmap)
 

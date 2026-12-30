@@ -11,7 +11,10 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="20dp">
+        android:paddingStart="@dimen/screen_padding_horizontal"
+        android:paddingEnd="@dimen/screen_padding_horizontal"
+        android:paddingTop="@dimen/screen_padding_vertical"
+        android:paddingBottom="@dimen/screen_padding_vertical">
 
         <!-- User Header Card -->
         <com.google.android.material.card.MaterialCardView
@@ -31,24 +34,30 @@
                 <ImageView
                     android:layout_width="72dp"
                     android:layout_height="72dp"
+                    android:importantForAccessibility="no"
                     android:src="@drawable/ic_nav_profile"
                     app:tint="@color/white" />
 
                 <TextView
                     android:id="@+id/tvProfileName"
+                    android:ellipsize="end"
+                    android:gravity="center"
+                    android:maxLines="2"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
-                    android:text="Siswa EcoLens"
+                    tools:text="Siswa EcoLens"
                     android:textColor="@color/white"
                     android:textSize="22sp"
                     android:textStyle="bold" />
 
                 <TextView
                     android:id="@+id/tvProfileUsername"
+                    android:ellipsize="end"
+                    android:maxLines="1"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@username"
+                    tools:text="@username"
                     android:textColor="#E2F1E4"
                     android:textSize="14sp" />
 
@@ -62,10 +71,12 @@
                         android:id="@+id/tvProfilePoints"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:backgroundTint="#33FFFFFF"
-                        android:paddingHorizontal="14dp"
-                        android:paddingVertical="6dp"
-                        android:text="350 XP"
+                        android:background="@drawable/bg_pill_translucent"
+                        android:paddingStart="14dp"
+                        android:paddingEnd="14dp"
+                        android:paddingTop="6dp"
+                        android:paddingBottom="6dp"
+                        tools:text="350 XP"
                         android:textColor="@color/white"
                         android:textSize="14sp"
                         android:textStyle="bold" />
@@ -75,10 +86,12 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="8dp"
-                        android:backgroundTint="#33FFFFFF"
-                        android:paddingHorizontal="14dp"
-                        android:paddingVertical="6dp"
-                        android:text="Level 2"
+                        android:background="@drawable/bg_pill_translucent"
+                        android:paddingStart="14dp"
+                        android:paddingEnd="14dp"
+                        android:paddingTop="6dp"
+                        android:paddingBottom="6dp"
+                        tools:text="Level 2"
                         android:textColor="@color/white"
                         android:textSize="14sp"
                         android:textStyle="bold" />
@@ -92,7 +105,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
-            android:text="Jenis sampah yang pernah di cek"
+            android:text="@string/profile_waste_types"
             android:textColor="@color/primary_dark"
             android:textSize="17sp"
             android:textStyle="bold" />
@@ -114,8 +127,9 @@
 
                 <com.adam.ecolens.ui.profile.customview.DonutChartView
                     android:id="@+id/chartDonut"
-                    android:layout_width="110dp"
-                    android:layout_height="110dp" />
+                    android:layout_width="@dimen/donut_size"
+                    android:layout_height="@dimen/donut_size"
+                    android:importantForAccessibility="no" />
 
                 <LinearLayout
                     android:layout_width="0dp"
@@ -141,7 +155,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="8dp"
-                            android:text="Organik: 0 (0%)"
+                            tools:text="Organik: 0 (0%)"
                             android:textColor="@color/text_primary"
                             android:textSize="13sp" />
                     </LinearLayout>
@@ -164,7 +178,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="8dp"
-                            android:text="Anorganik: 0 (0%)"
+                            tools:text="Anorganik: 0 (0%)"
                             android:textColor="@color/text_primary"
                             android:textSize="13sp" />
                     </LinearLayout>
@@ -187,7 +201,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="8dp"
-                            android:text="B3: 0 (0%)"
+                            tools:text="B3: 0 (0%)"
                             android:textColor="@color/text_primary"
                             android:textSize="13sp" />
                     </LinearLayout>
@@ -201,7 +215,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
-            android:text="Riwayat Pindaian Terbaru "
+            android:text="@string/profile_history"
             android:textColor="@color/primary_dark"
             android:textSize="17sp"
             android:textStyle="bold" />
@@ -221,18 +235,38 @@
             android:layout_height="wrap_content"
             android:layout_gravity="center_horizontal"
             android:layout_marginTop="16dp"
-            android:text="Belum ada riwayat pemindaian."
+            android:text="@string/profile_history_empty"
             android:textColor="@color/text_secondary"
             android:textSize="13sp"
             android:visibility="gone" />
+
+        <!-- Language Button -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnLanguage"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="32dp"
+            android:minHeight="52dp"
+            android:text="@string/language"
+            android:textColor="@color/primary"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            app:cornerRadius="14dp"
+            app:icon="@drawable/ic_language"
+            app:iconGravity="textStart"
+            app:iconTint="@color/primary"
+            app:strokeColor="@color/primary"
+            app:strokeWidth="2dp" />
 
         <!-- Logout Button -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnLogout"
             style="@style/Widget.Material3.Button.OutlinedButton"
             android:layout_width="match_parent"
-            android:layout_height="52dp"
-            android:layout_marginTop="32dp"
+            android:layout_height="wrap_content"
+            android:minHeight="52dp"
+            android:layout_marginTop="8dp"
             android:text="@string/logout"
             android:textColor="@color/category_b3"
             android:textSize="15sp"

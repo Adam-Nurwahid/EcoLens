@@ -19,6 +19,25 @@
     <!-- Touch targets & Icon sizes -->
     <dimen name="min_touch_target">56dp</dimen>
     <dimen name="feature_card_icon_size">56dp</dimen>
-    <dimen name="mascot_size_home">110dp</dimen>
-    <dimen name="avatar_size_home">52dp</dimen>
+    <dimen name="option_stroke_width">1dp</dimen>
+
+    <!-- Responsive sizes. These defaults are for narrow phones (under 360dp);
+         see values-w360dp, values-w600dp, values-w840dp and values-sw600dp. -->
+    <dimen name="screen_padding_horizontal">16dp</dimen>
+    <dimen name="screen_padding_vertical">16dp</dimen>
+    <dimen name="mascot_size_home">76dp</dimen>
+    <dimen name="avatar_size_home">44dp</dimen>
+    <dimen name="banner_padding">16dp</dimen>
+    <dimen name="shortcut_gap">8dp</dimen>
+    <dimen name="shortcut_min_height">128dp</dimen>
+    <dimen name="shortcut_badge_size">44dp</dimen>
+    <dimen name="shortcut_icon_size">24dp</dimen>
+    <dimen name="scan_preview_height">260dp</dimen>
+    <dimen name="donut_size">92dp</dimen>
+    <dimen name="text_caption">11sp</dimen>
+    <dimen name="text_body">13sp</dimen>
+    <dimen name="text_subtitle">13sp</dimen>
+    <dimen name="text_title">17sp</dimen>
+    <dimen name="text_headline">18sp</dimen>
+    <dimen name="text_banner_title">18sp</dimen>
 </resources>

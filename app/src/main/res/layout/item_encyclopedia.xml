@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/cardEncyclopedia"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -25,10 +26,10 @@
                 android:id="@+id/tvEmoji"
                 android:layout_width="44dp"
                 android:layout_height="44dp"
-                android:background="@drawable/ic_nav_scan"
+                android:background="@drawable/bg_circle"
                 android:backgroundTint="@color/primary_container"
                 android:gravity="center"
-                android:text="🌱"
+                tools:text="🌱"
                 android:textSize="22sp" />
 
             <LinearLayout
@@ -42,7 +43,7 @@
                     android:id="@+id/tvCategoryName"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Sampah Organik"
+                    tools:text="Sampah Organik"
                     android:textColor="@color/category_organik"
                     android:textSize="12sp"
                     android:textStyle="bold" />
@@ -52,7 +53,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="Mengenal Sampah Organik"
+                    tools:text="Mengenal Sampah Organik"
                     android:textColor="@color/text_primary"
                     android:textSize="16sp"
                     android:textStyle="bold" />
@@ -64,7 +65,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
-            android:text="Sampah sisa tumbuhan &amp; makanan..."
+            tools:text="Sampah sisa tumbuhan &amp; makanan..."
             android:textColor="@color/text_secondary"
             android:textSize="13sp" />
 
@@ -83,7 +84,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:text="Baca Selengkapnya ▾"
+            tools:text="Baca Selengkapnya ▾"
             android:textColor="@color/primary"
             android:textSize="13sp"
             android:textStyle="bold" />

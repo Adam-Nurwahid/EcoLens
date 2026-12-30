@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/cardLevel"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -25,9 +26,10 @@
                 android:id="@+id/tvLevelBadge"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
+                android:background="@drawable/bg_circle"
                 android:backgroundTint="@color/primary_container"
                 android:gravity="center"
-                android:text="1"
+                tools:text="1"
                 android:textColor="@color/primary_dark"
                 android:textSize="20sp"
                 android:textStyle="bold" />
@@ -37,7 +39,8 @@
                 android:layout_width="24dp"
                 android:layout_height="24dp"
                 android:layout_gravity="center"
-                android:src="@drawable/ic_nav_learn"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_lock"
                 app:tint="@color/text_secondary"
                 android:visibility="gone" />
         </FrameLayout>
@@ -53,7 +56,7 @@
                 android:id="@+id/tvLevelTitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Level 1: Organik &amp; Anorganik"
+                tools:text="Level 1: Organik &amp; Anorganik"
                 android:textColor="@color/text_primary"
                 android:textSize="16sp"
                 android:textStyle="bold" />
@@ -63,7 +66,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
-                android:text="Pengenalan dasar memilah sampah..."
+                tools:text="Pengenalan dasar memilah sampah..."
                 android:textColor="@color/text_secondary"
                 android:textSize="12sp" />
 
@@ -73,7 +76,6 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
-                android:text=""
                 android:textSize="16sp" />
         </LinearLayout>
 
@@ -81,6 +83,7 @@
             android:id="@+id/imgArrow"
             android:layout_width="24dp"
             android:layout_height="24dp"
+            android:importantForAccessibility="no"
             android:src="@drawable/baseline_play_arrow_24"
             app:tint="@color/primary" />
 

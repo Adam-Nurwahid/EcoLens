@@ -11,7 +11,10 @@
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:padding="24dp">
+        android:paddingStart="@dimen/screen_padding_horizontal"
+        android:paddingEnd="@dimen/screen_padding_horizontal"
+        android:paddingTop="@dimen/screen_padding_vertical"
+        android:paddingBottom="@dimen/screen_padding_vertical">
 
         <ImageView
             android:id="@+id/imgLogo"
@@ -61,7 +64,8 @@
                     style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="@string/full_name_hint"
+                    android:hint="@string/login_name_hint"
+                    app:helperText="@string/name_helper"
                     app:hintTextColor="@color/primary"
                     app:boxStrokeColor="@color/primary"
                     app:boxCornerRadiusBottomEnd="12dp"
@@ -73,7 +77,9 @@
                         android:id="@+id/etFullName"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:inputType="textPersonName"
+                        android:imeOptions="actionNext"
+                        android:inputType="textPersonName|textCapWords"
+                        android:maxLength="60"
                         android:textColor="@color/text_primary"
                         android:textColorHint="@color/text_secondary"
                         android:textSize="16sp"
@@ -81,12 +87,12 @@
                 </com.google.android.material.textfield.TextInputLayout>
 
                 <com.google.android.material.textfield.TextInputLayout
-                    android:id="@+id/tilUsername"
+                    android:id="@+id/tilEmail"
                     style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
-                    android:hint="@string/username_hint"
+                    android:hint="@string/email_hint"
                     app:hintTextColor="@color/primary"
                     app:boxStrokeColor="@color/primary"
                     app:boxCornerRadiusBottomEnd="12dp"
@@ -95,10 +101,12 @@
                     app:boxCornerRadiusTopStart="12dp">
 
                     <com.google.android.material.textfield.TextInputEditText
-                        android:id="@+id/etUsername"
+                        android:id="@+id/etEmail"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:inputType="text"
+                        android:autofillHints="emailAddress"
+                        android:imeOptions="actionNext"
+                        android:inputType="textEmailAddress"
                         android:textColor="@color/text_primary"
                         android:textColorHint="@color/text_secondary"
                         android:textSize="16sp"
@@ -124,6 +132,8 @@
                         android:id="@+id/etPassword"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:autofillHints="newPassword"
+                        android:imeOptions="actionDone"
                         android:inputType="textPassword"
                         android:textColor="@color/text_primary"
                         android:textColorHint="@color/text_secondary"
@@ -134,13 +144,14 @@
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnRegister"
                     android:layout_width="match_parent"
-                    android:layout_height="54dp"
+                    android:layout_height="wrap_content"
+                    android:minHeight="54dp"
                     android:layout_marginTop="24dp"
                     android:text="@string/btn_register"
                     android:textSize="16sp"
                     android:textStyle="bold"
                     app:cornerRadius="14dp"
-                    app:backgroundTint="@color/primary" />
+                    app:backgroundTint="@color/button_primary" />
 
                 <ProgressBar
                     android:id="@+id/progressBar"

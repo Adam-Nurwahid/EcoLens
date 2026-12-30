@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_tagline">Aprende a reconocer y separar los residuos</string>
+    <string name="title_home">Inicio</string>
+    <string name="title_learn">Aprender</string>
+    <string name="title_scan">Escanear</string>
+    <string name="title_quiz">Quiz</string>
+    <string name="title_profile">Perfil</string>
+    <string name="title_onboarding">Antes de empezar</string>
+    <string name="title_quiz_play">Jugar al quiz</string>
+    <string name="action_next">Siguiente</string>
+    <string name="action_skip">Omitir</string>
+    <string name="action_send">Enviar</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_retry">Reintentar 🔄</string>
+    <string name="action_start_learning">Empezar a aprender 🌿</string>
+    <string name="xp_value">%1$s XP</string>
+    <string name="level_value">Nivel %1$d</string>
+    <string name="login_heading">¡Te damos la bienvenida a EcoLens!</string>
+    <string name="login_subheading">Inicia sesión para guardar tu progreso en todos tus dispositivos.</string>
+    <string name="login_name_hint">Tu nombre</string>
+    <string name="name_helper">Aparece en la clasificación. Puede ser un apodo.</string>
+    <string name="email_hint">Correo electrónico</string>
+    <string name="btn_login">Iniciar sesión</string>
+    <string name="btn_google">Continuar con Google</string>
+    <string name="login_or">o</string>
+    <string name="forgot_password">¿Olvidaste tu contraseña?</string>
+    <string name="password_reset_sent">Si este correo tiene una cuenta, recibirás un enlace para cambiar la contraseña. Revisa también el spam.</string>
+    <string name="error_email_invalid">Escribe un correo electrónico válido.</string>
+    <string name="error_email_for_reset">Escribe primero tu correo arriba y vuelve a tocar «¿Olvidaste tu contraseña?».</string>
+    <string name="error_password_empty">Escribe tu contraseña.</string>
+    <string name="error_password_short">Usa una contraseña de al menos 8 caracteres.</string>
+    <string name="error_wrong_credentials">El correo o la contraseña no son correctos.</string>
+    <string name="error_email_in_use">Este correo ya tiene una cuenta. Inicia sesión.</string>
+    <string name="error_too_many_requests">Demasiados intentos. Espera un momento e inténtalo de nuevo.</string>
+    <string name="error_google_unavailable">El acceso con Google no está disponible en este teléfono. Usa tu correo.</string>
+    <string name="welcome_user">¡Te damos la bienvenida, %1$s! 🌿</string>
+    <string name="account_created">¡Cuenta creada! ¡Te damos la bienvenida, %1$s!</string>
+    <string name="password_hint">Contraseña</string>
+    <string name="btn_register">Registrarse</string>
+    <string name="no_account">¿No tienes cuenta? Regístrate aquí</string>
+    <string name="have_account">¿Ya tienes cuenta? Inicia sesión aquí</string>
+    <string name="register_title">Crear una cuenta</string>
+    <string name="error_name_empty">Escribe tu nombre.</string>
+    <string name="error_no_internet">No hay conexión a internet. Revísala e inténtalo de nuevo.</string>
+    <string name="error_login_failed">No se pudo iniciar sesión. Inténtalo de nuevo.</string>
+    <string name="onboarding_title">Antes de empezar 🌿</string>
+    <string name="onboarding_subtitle">Ayúdanos a conocerte respondiendo unas preguntas breves.</string>
+    <string name="onboarding_step">Pregunta %1$d de %2$d</string>
+    <string name="onboarding_bonus">¡+%1$d puntos extra por la encuesta! 🎉</string>
+    <string name="home_greeting">¡Hola, ecohéroe! 👋</string>
+    <string name="home_banner_title">Separa tus residuos,\n¡cuida la Tierra! 🌍</string>
+    <string name="home_banner_subtitle">¡Apunta la cámara a un residuo y la IA lo identificará!</string>
+    <string name="home_features">Funciones principales ✨</string>
+    <string name="home_learn_sub">Datos eco</string>
+    <string name="home_scan">Escáner IA</string>
+    <string name="home_scan_sub">Detección rápida</string>
+    <string name="home_quiz">Quiz divertido</string>
+    <string name="home_quiz_sub">¡Gana XP!</string>
+    <string name="home_tip_title">¿Sabías que…? 🌿💡</string>
+    <string name="tutorial_step">Paso %1$d de %2$d</string>
+    <string name="tutorial_finish">¡Vamos! 🌿</string>
+    <string name="tutorial_points">¡Estos son tus puntos XP! Cuanto más aprendas y juegues, mayor será tu puntuación. 🌟</string>
+    <string name="tutorial_learn">Aprender: descubre los tipos de residuos y cómo tratar cada uno correctamente. 📚</string>
+    <string name="tutorial_scan">Escáner IA: ¡apunta la cámara a un residuo y la IA lo identificará al instante! 🔍</string>
+    <string name="tutorial_quiz">Quiz divertido: ¡pon a prueba lo que sabes sobre residuos y medio ambiente, y consigue XP! 🎮</string>
+    <string name="tutorial_banner">Toca este banner cuando quieras para empezar a aprender con EcoLens. 🌿</string>
+    <string name="category_organic">Residuos orgánicos</string>
+    <string name="category_inorganic">Residuos inorgánicos</string>
+    <string name="category_hazardous">Residuos peligrosos</string>
+    <string name="category_organic_short">Orgánico</string>
+    <string name="category_inorganic_short">Inorgánico</string>
+    <string name="category_hazardous_short">Peligroso</string>
+    <string name="disposal_tip_organic">Deposítalo en el contenedor de orgánicos. Puede convertirse en compost para las plantas. Los colores de los contenedores varían según el país: revisa la etiqueta.</string>
+    <string name="disposal_tip_inorganic">Enjuágalo y deposítalo en el contenedor de reciclaje si se acepta en tu zona. Los colores de los contenedores varían según el país: revisa la etiqueta.</string>
+    <string name="disposal_tip_hazardous">¡Sepáralo del resto de los residuos! Llévalo a un punto de recogida de residuos peligrosos o electrónicos cercano.</string>
+    <string name="scan_title">Escáner de residuos IA 📸</string>
+    <string name="scan_instruction">¡Apunta la cámara a un residuo o elige una foto de tu galería para identificar de qué tipo es!</string>
+    <string name="scan_no_photo">Aún no hay ninguna foto</string>
+    <string name="scan_no_photo_hint">Toca un botón de abajo para empezar</string>
+    <string name="scan_preview_description">Vista previa de la foto del residuo</string>
+    <string name="btn_take_photo">Tomar una foto</string>
+    <string name="btn_choose_gallery">Elegir de la galería</string>
+    <string name="ai_warning">La IA a veces se equivoca. Lee el material para entender tú mismo las diferencias.</string>
+    <string name="scan_result_title">Resultado de la IA</string>
+    <string name="confidence_value">Confianza de la IA: %1$s</string>
+    <string name="label_value">%1$s: %2$s</string>
+    <string name="probabilities_detail">Todas las categorías: %1$s</string>
+    <string name="sorting_guide">Cómo desecharlo 💡</string>
+    <string name="btn_scan_again">Escanear de nuevo</string>
+    <string name="error_process_image">No se pudo procesar la imagen. Prueba con otra.</string>
+    <string name="error_no_camera">No se encontró ninguna app de cámara en este dispositivo.</string>
+    <string name="error_no_gallery">No se encontró ninguna app de galería en este dispositivo.</string>
+    <string name="feedback_prompt">¿Predicción incorrecta? Avísanos</string>
+    <string name="feedback_title">Informar de un error</string>
+    <string name="feedback_choose_category">Elige la categoría correcta:</string>
+    <string name="feedback_note_hint">Notas adicionales (opcional)</string>
+    <string name="feedback_thanks">¡Gracias por tus comentarios! 🙏</string>
+    <string name="learn_title">Centro de aprendizaje</string>
+    <string name="learn_subtitle">Una guía completa para separar los residuos.</string>
+    <string name="encyclopedia_title">Enciclopedia de residuos</string>
+    <string name="read_more">Leer más ▾</string>
+    <string name="read_less">Cerrar ▴</string>
+    <string name="quiz_title">Quiz y desafíos 🏆</string>
+    <string name="quiz_subtitle">¡Pon a prueba tus conocimientos, consigue XP y conviértete en ecohéroe!</string>
+    <string name="quiz_levels">Niveles del quiz</string>
+    <string name="leaderboard_title">Mejores jugadores 🌟</string>
+    <string name="reached_level">Alcanzó el nivel %1$d</string>
+    <string name="level_locked">Termina el nivel anterior para desbloquear este.</string>
+    <string name="stars_description">%1$d de %2$d correctas</string>
+    <string name="question_progress">Pregunta %1$d de %2$d</string>
+    <string name="action_check_answer">Comprobar respuesta</string>
+    <string name="action_next_question">Siguiente pregunta</string>
+    <string name="action_see_result">Ver resultado</string>
+    <string name="answer_correct">¡Correcto! 🎉 (+%1$d XP)</string>
+    <string name="answer_wrong">No del todo 😅</string>
+    <string name="quiz_finished">¡Quiz completado!</string>
+    <string name="final_score">Puntuación final: %1$d / 100</string>
+    <string name="quiz_result_message">%1$d/%2$d correctas • ¡Muy bien, has terminado este nivel! 🎉</string>
+    <string name="back_to_levels">Volver a los niveles</string>
+    <string name="error_quiz_load">¡Vaya! No se pudo cargar el quiz. ¡Revisa tu internet e inténtalo de nuevo! 😊</string>
+    <string name="error_question_load">No se pudieron cargar las preguntas. ¡Revisa tu internet e inténtalo de nuevo! 🌐</string>
+    <string name="profile_waste_types">Tipos de residuos que has revisado</string>
+    <string name="profile_history">Escaneos recientes</string>
+    <string name="profile_history_empty">Aún no hay escaneos.</string>
+    <string name="category_stat">%1$s: %2$s (%3$s)</string>
+    <string name="language">Idioma</string>
+    <string name="language_system">Idioma del teléfono</string>
+    <string name="logout">Cerrar sesión</string>
+    <string name="enc_label_3r">Las 3R</string>
+    <string name="enc_organic_title">Los residuos orgánicos</string>
+    <string name="enc_organic_desc">Restos de plantas y alimentos que se pudren de forma natural.</string>
+    <string name="enc_organic_content">Los residuos orgánicos proceden de seres vivos, como restos de comida, verduras, frutas y hojas secas. Los microorganismos del suelo los descomponen de forma natural.\n\n🌱 Qué hacer con ellos:\n1. Deposítalos en el contenedor de orgánicos.\n2. Conviértelos en compost para las plantas.\n3. Usa una compostera sencilla en casa o en la escuela.</string>
+    <string name="enc_inorganic_title">Los residuos inorgánicos</string>
+    <string name="enc_inorganic_desc">Residuos fabricados por el ser humano (plástico, latas, vidrio) difíciles de degradar.</string>
+    <string name="enc_inorganic_content">Los residuos inorgánicos proceden de productos fabricados, como botellas de plástico, latas de bebida, envases de poliestireno y pajitas. No se pudren o tardan cientos de años en degradarse.\n\n♻️ Qué hacer con ellos:\n1. Júntalos en el contenedor de reciclaje.\n2. Enjuaga los restos de comida y bebida antes de guardarlos.\n3. Úsalos para manualidades (reutilizar) o llévalos a un centro de reciclaje (reciclar).</string>
+    <string name="enc_hazardous_title">Los residuos peligrosos</string>
+    <string name="enc_hazardous_desc">Pilas, lámparas y medicamentos caducados que pueden dañar la salud.</string>
+    <string name="enc_hazardous_content">Los residuos peligrosos contienen sustancias dañinas como mercurio, plomo y ácidos. Si se tiran sin cuidado, pueden contaminar el suelo y el agua potable.\n\n⚠️ Qué hacer con ellos:\n1. Guárdalos en un recipiente aparte y bien marcado.\n2. ¡NUNCA los quemes ni los tires a un río!\n3. Llévalos al punto de recogida de residuos peligrosos o electrónicos más cercano.</string>
+    <string name="enc_reduce_title">Las 3R: Reducir</string>
+    <string name="enc_reduce_desc">El primer paso: evitar residuos en tu día a día.</string>
+    <string name="enc_reduce_content">Reducir significa usar menos cosas que puedan acabar como residuos. Es el paso mejor y más eficaz, porque el residuo ni siquiera llega a crearse.\n\n📉 Formas de reducir:\n1. Lleva tu propia bolsa de tela al hacer la compra.\n2. Lleva una botella y un recipiente reutilizables.\n3. Rechaza las pajitas de plástico y las bolsas de un solo uso.\n4. Compra solo lo que necesitas para que no sobre nada.</string>
+    <string name="enc_reuse_title">Las 3R: Reutilizar</string>
+    <string name="enc_reuse_desc">Volver a usar lo que aún sirve, sin procesarlo.</string>
+    <string name="enc_reuse_content">Reutilizar significa volver a usar objetos viejos sin transformarlos ni procesarlos en una fábrica. Al usarlos muchas veces, duran más tiempo.\n\n🔄 Formas de reutilizar:\n1. Convierte botellas o recipientes viejos en macetas.\n2. Guarda especias en frascos de mermelada vacíos.\n3. Dona ropa y libros que estén en buen estado.\n4. Usa cajas de cartón viejas para guardar cosas en casa.</string>
+    <string name="enc_recycle_title">Las 3R: Reciclar</string>
+    <string name="enc_recycle_desc">Convertir residuos en productos nuevos y útiles.</string>
+    <string name="enc_recycle_content">Reciclar significa transformar los residuos en productos nuevos y útiles. Normalmente hay que separarlos, limpiarlos, triturarlos y moldearlos de nuevo.\n\n♻️ Formas de reciclar:\n1. Convierte restos de comida y hojas secas en compost (reciclaje orgánico).\n2. Lleva las botellas de plástico a un centro de reciclaje para fundirlas en gránulos.\n3. Convierte el papel usado en papel reciclado o manualidades.\n4. Las latas de aluminio se funden para hacer envases nuevos.</string>
+
+    <string-array name="daily_tips">
+        <item>💡 ¡Las botellas de plástico usadas pueden reciclarse en fibras para ropa y bolsos nuevos!</item>
+        <item>🌱 Las cáscaras de plátano y los restos de verdura pueden ser compost que nutre la tierra de tu jardín.</item>
+        <item>⚠️ Nunca tires pilas usadas a un cubo normal. ¡Contienen sustancias tóxicas!</item>
+        <item>♻️ Enjuaga siempre las botellas de plástico y las latas antes de reciclarlas para que no huelan.</item>
+        <item>🎒 Usa una bolsa de tela al comprar para reducir los residuos de plástico.</item>
+    </string-array>
+
+    <string-array name="onboarding_questions">
+        <item>¿Conoces la diferencia entre residuos orgánicos e inorgánicos?</item>
+        <item>¿Separas los residuos en casa?</item>
+        <item>¿Con qué frecuencia reciclas?</item>
+        <item>¿Sabes cómo tratar los residuos peligrosos?</item>
+        <item>¿Para qué quieres usar EcoLens?</item>
+    </string-array>
+
+    <string-array name="onboarding_options_1">
+        <item>✅  Sí</item>
+        <item>🤔  No estoy seguro</item>
+        <item>❌  Todavía no</item>
+    </string-array>
+
+    <string-array name="onboarding_options_2">
+        <item>✅  Siempre</item>
+        <item>🔄  A veces</item>
+        <item>❌  Nunca</item>
+    </string-array>
+
+    <string-array name="onboarding_options_3">
+        <item>✅  A menudo</item>
+        <item>🔄  Pocas veces</item>
+        <item>❌  Nunca</item>
+    </string-array>
+
+    <string-array name="onboarding_options_4">
+        <item>✅  Sí</item>
+        <item>🤔  He oído hablar de ello</item>
+        <item>❌  Todavía no</item>
+    </string-array>
+
+    <string-array name="onboarding_options_5">
+        <item>📚  Aprender sobre el medio ambiente</item>
+        <item>🔍  Identificar residuos</item>
+        <item>🎮  Jugar al quiz</item>
+    </string-array>
+</resources>

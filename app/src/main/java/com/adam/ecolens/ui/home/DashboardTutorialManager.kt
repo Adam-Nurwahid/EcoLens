@@ -1,8 +1,11 @@
 package com.adam.ecolens.ui.home
 
+import android.graphics.Rect
 import android.graphics.RectF
 import android.view.View
 import android.view.ViewGroup
+import androidx.annotation.IdRes
+import androidx.annotation.StringRes
 import androidx.fragment.app.Fragment
 import com.adam.ecolens.R
 import com.adam.ecolens.data.local.SessionManager
@@ -31,33 +34,16 @@ class DashboardTutorialManager(
     // ---------------------------------------------------------------------------
 
     private data class TutorialStep(
-        val targetViewId: Int,
-        val tooltipText: String,
-        val isLast: Boolean = false
+        @IdRes val targetViewId: Int,
+        @StringRes val textResId: Int
     )
 
     private val steps = listOf(
-        TutorialStep(
-            R.id.cardUserPoints,
-            "Ini poin XP-mu! Semakin banyak belajar dan ikut kuis, semakin tinggi skormu. Semangat! 🌟"
-        ),
-        TutorialStep(
-            R.id.cardShortcutLearn,
-            "Mulai Belajar — Temukan materi seru tentang jenis-jenis sampah dan cara mengelolanya dengan benar. 📚"
-        ),
-        TutorialStep(
-            R.id.cardShortcutScan,
-            "Pindai AI — Arahkan kameramu ke sampah dan biarkan AI mendeteksi jenisnya secara instan! 🔍"
-        ),
-        TutorialStep(
-            R.id.cardShortcutQuiz,
-            "Kuis Seru — Uji pengetahuanmu tentang sampah dan lingkungan, lalu kumpulkan XP sebanyak-banyaknya! 🎮"
-        ),
-        TutorialStep(
-            R.id.cardHeroBanner,
-            "Banner utama — Ketuk kapan saja untuk langsung memulai perjalanan belajarmu bersama EcoLens. 🌿",
-            isLast = true
-        )
+        TutorialStep(R.id.cardUserPoints, R.string.tutorial_points),
+        TutorialStep(R.id.cardShortcutLearn, R.string.tutorial_learn),
+        TutorialStep(R.id.cardShortcutScan, R.string.tutorial_scan),
+        TutorialStep(R.id.cardShortcutQuiz, R.string.tutorial_quiz),
+        TutorialStep(R.id.cardHeroBanner, R.string.tutorial_banner)
     )
 
     private var currentStepIndex = 0
@@ -71,8 +57,7 @@ class DashboardTutorialManager(
      * Attaches the overlay to the activity's DecorView and starts the tutorial,
      * but ONLY if the tutorial has not been completed yet.
      *
-     * Must be called after the Fragment's views are fully laid out so that
-     * [View.getGlobalVisibleRect] returns accurate coordinates.
+     * Must be called after the Fragment's views are fully laid out.
      */
     fun showIfNeeded() {
         if (sessionManager.hasTutorialCompleted()) return
@@ -80,90 +65,60 @@ class DashboardTutorialManager(
         showCurrentStep()
     }
 
+    /** Removes the overlay without marking the tutorial as seen. Call from onDestroyView. */
+    fun removeOverlay() {
+        overlay?.let { (it.parent as? ViewGroup)?.removeView(it) }
+        overlay = null
+    }
+
     // ---------------------------------------------------------------------------
     // Step navigation
     // ---------------------------------------------------------------------------
 
     private fun showCurrentStep() {
-        val step = steps.getOrNull(currentStepIndex) ?: run {
-            dismiss(markComplete = true)
-            return
-        }
-
         val activity = fragment.activity ?: return
-        val rootView = activity.window.decorView as ViewGroup
+        val step = steps.getOrNull(currentStepIndex) ?: return finish()
+        val targetView = fragment.view?.findViewById<View>(step.targetViewId) ?: return showNextStep()
 
-        // Find the target view
-        val targetView = fragment.view?.findViewById<View>(step.targetViewId) ?: run {
-            // If the view isn't found, skip to next
-            currentStepIndex++
-            showCurrentStep()
-            return
-        }
+        // On small phones, in landscape or with large fonts the target may be scrolled away
+        targetView.requestRectangleOnScreen(Rect(0, 0, targetView.width, targetView.height), true)
 
-        // Compute screen-space rect of the target
-        val targetRect = getScreenRect(targetView)
-
-        // Remove any existing overlay
-        overlay?.let { rootView.removeView(it) }
-
-        // Create and configure the overlay
-        val newOverlay = CoachMarkOverlay(activity).apply {
+        removeOverlay()
+        val newOverlay = CoachMarkOverlay(activity, windowRectOf(targetView)).apply {
             layoutParams = ViewGroup.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.MATCH_PARENT
             )
-            this.targetRect = targetRect
-            this.tooltipText = step.tooltipText
-            this.currentStep = currentStepIndex + 1
-            this.totalSteps = steps.size
-            this.primaryButtonLabel = if (step.isLast) "Mulai Sekarang! 🌿" else "Berikutnya →"
-
-            onPrimaryClick = {
-                if (step.isLast) {
-                    dismiss(markComplete = true)
-                } else {
-                    currentStepIndex++
-                    showCurrentStep()
-                }
-            }
-
-            onSkipClick = { dismiss(markComplete = true) }
+            val isLast = currentStepIndex == steps.lastIndex
+            card.tvCoachCounter.text =
+                activity.getString(R.string.tutorial_step, currentStepIndex + 1, steps.size)
+            card.tvCoachText.setText(step.textResId)
+            card.btnCoachNext.setText(if (isLast) R.string.tutorial_finish else R.string.action_next)
+            card.btnCoachNext.setOnClickListener { showNextStep() }
+            card.btnCoachSkip.visibility = if (isLast) View.GONE else View.VISIBLE
+            card.btnCoachSkip.setOnClickListener { finish() }
+            alpha = 0f
         }
 
         overlay = newOverlay
-        rootView.addView(newOverlay)
-
-        // Spotlight entrance animation
-        val spotRadius = (targetRect.width().coerceAtLeast(targetRect.height()) / 2f) + 28f * activity.resources.displayMetrics.density
-        newOverlay.animateIn(spotRadius)
+        (activity.window.decorView as ViewGroup).addView(newOverlay)
+        newOverlay.animate().alpha(1f).setDuration(250).start()
     }
 
-    // ---------------------------------------------------------------------------
-    // Dismiss
-    // ---------------------------------------------------------------------------
-
-    private fun dismiss(markComplete: Boolean) {
-        val activity = fragment.activity ?: return
-        val rootView = activity.window.decorView as ViewGroup
-        overlay?.let { rootView.removeView(it) }
-        overlay = null
-        if (markComplete) {
-            sessionManager.setTutorialCompleted()
-        }
+    private fun showNextStep() {
+        currentStepIndex++
+        showCurrentStep()
     }
 
-    // ---------------------------------------------------------------------------
-    // Helpers
-    // ---------------------------------------------------------------------------
+    private fun finish() {
+        removeOverlay()
+        sessionManager.setTutorialCompleted()
+    }
 
-    /**
-     * Returns the screen-space [RectF] of [view], accounting for scroll offsets,
-     * decorations, and any translation the view may have.
-     */
-    private fun getScreenRect(view: View): RectF {
+    /** Window coordinates, not screen: the two differ in split-screen mode. */
+    private fun windowRectOf(view: View): RectF {
         val location = IntArray(2)
-        view.getLocationOnScreen(location)
+        view.getLocationInWindow(location)
         return RectF(
             location[0].toFloat(),
             location[1].toFloat(),

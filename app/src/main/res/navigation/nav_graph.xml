@@ -9,7 +9,7 @@
     <fragment
         android:id="@+id/loginFragment"
         android:name="com.adam.ecolens.ui.auth.LoginFragment"
-        android:label="Masuk"
+        android:label="@string/login_heading"
         tools:layout="@layout/fragment_login">
         <action
             android:id="@+id/action_login_to_register"
@@ -29,11 +29,16 @@
     <fragment
         android:id="@+id/registerFragment"
         android:name="com.adam.ecolens.ui.auth.RegisterFragment"
-        android:label="Daftar"
+        android:label="@string/register_title"
         tools:layout="@layout/fragment_register">
         <action
             android:id="@+id/action_register_to_home"
             app:destination="@id/navigation_home"
+            app:popUpTo="@id/nav_graph"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_register_to_onboarding"
+            app:destination="@id/onboardingFragment"
             app:popUpTo="@id/nav_graph"
             app:popUpToInclusive="true" />
     </fragment>
@@ -43,26 +48,7 @@
         android:id="@+id/navigation_home"
         android:name="com.adam.ecolens.ui.home.HomeFragment"
         android:label="@string/title_home"
-        tools:layout="@layout/fragment_home">
-        <action
-            android:id="@+id/action_home_to_scan"
-            app:destination="@id/navigation_scan"
-            app:launchSingleTop="true"
-            app:popUpTo="@id/nav_graph"
-            app:popUpToInclusive="false" />
-        <action
-            android:id="@+id/action_home_to_learn"
-            app:destination="@id/navigation_learn"
-            app:launchSingleTop="true"
-            app:popUpTo="@id/nav_graph"
-            app:popUpToInclusive="false" />
-        <action
-            android:id="@+id/action_home_to_quiz"
-            app:destination="@id/navigation_quiz"
-            app:launchSingleTop="true"
-            app:popUpTo="@id/nav_graph"
-            app:popUpToInclusive="false" />
-    </fragment>
+        tools:layout="@layout/fragment_home" />
 
     <fragment
         android:id="@+id/navigation_learn"
@@ -92,7 +78,7 @@
     <fragment
         android:id="@+id/quizPlayFragment"
         android:name="com.adam.ecolens.ui.quiz.QuizPlayFragment"
-        android:label="Main Kuis"
+        android:label="@string/title_quiz_play"
         tools:layout="@layout/fragment_quiz_play" />
 
     <fragment
@@ -111,7 +97,7 @@
     <fragment
         android:id="@+id/onboardingFragment"
         android:name="com.adam.ecolens.ui.onboarding.OnboardingFragment"
-        android:label="Kenalan Dulu"
+        android:label="@string/title_onboarding"
         tools:layout="@layout/fragment_onboarding">
         <action
             android:id="@+id/action_onboarding_to_home"

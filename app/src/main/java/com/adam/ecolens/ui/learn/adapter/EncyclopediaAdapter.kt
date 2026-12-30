@@ -5,6 +5,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
+import com.adam.ecolens.R
 import com.adam.ecolens.data.model.EncyclopediaItem
 import com.adam.ecolens.databinding.ItemEncyclopediaBinding
 
@@ -31,15 +32,15 @@ class EncyclopediaAdapter(
         val context = holder.itemView.context
 
         holder.binding.tvEmoji.text = item.iconEmoji
-        holder.binding.tvCategoryName.text = item.category.displayName
-        holder.binding.tvCategoryName.setTextColor(ContextCompat.getColor(context, item.category.colorResId))
-        holder.binding.tvTitle.text = item.title
-        holder.binding.tvShortDesc.text = item.shortDesc
-        holder.binding.tvFullContent.text = item.fullContent
+        holder.binding.tvCategoryName.setText(item.labelResId)
+        holder.binding.tvCategoryName.setTextColor(ContextCompat.getColor(context, item.labelColorResId))
+        holder.binding.tvTitle.setText(item.titleResId)
+        holder.binding.tvShortDesc.setText(item.shortDescResId)
+        holder.binding.tvFullContent.setText(item.fullContentResId)
 
         val isExpanded = expandedStates.contains(item.id)
         holder.binding.tvFullContent.visibility = if (isExpanded) View.VISIBLE else View.GONE
-        holder.binding.tvToggleRead.text = if (isExpanded) "Tutup ▴" else "Baca Selengkapnya ▾"
+        holder.binding.tvToggleRead.setText(if (isExpanded) R.string.read_less else R.string.read_more)
 
         holder.binding.cardEncyclopedia.setOnClickListener {
             if (isExpanded) {

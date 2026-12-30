@@ -12,6 +12,7 @@ import com.adam.ecolens.R
 import com.adam.ecolens.data.repository.AuthResult
 import com.adam.ecolens.databinding.FragmentRegisterBinding
 import com.adam.ecolens.ui.ViewModelFactory
+import com.adam.ecolens.util.navigateSafely
 
 class RegisterFragment : Fragment() {
 
@@ -35,10 +36,11 @@ class RegisterFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         binding.btnRegister.setOnClickListener {
-            val fullName = binding.etFullName.text.toString()
-            val username = binding.etUsername.text.toString()
-            val password = binding.etPassword.text.toString()
-            viewModel.register(username, password, fullName)
+            viewModel.register(
+                binding.etFullName.text.toString(),
+                binding.etEmail.text.toString(),
+                binding.etPassword.text.toString()
+            )
         }
 
         binding.tvToLogin.setOnClickListener {
@@ -54,12 +56,15 @@ class RegisterFragment : Fragment() {
             result?.let {
                 when (it) {
                     is AuthResult.Success -> {
-                        Toast.makeText(requireContext(), "Akun berhasil dibuat! Selamat datang, ${it.user.fullName}!", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(requireContext(), getString(R.string.account_created, it.displayName), Toast.LENGTH_SHORT).show()
                         viewModel.resetState()
-                        findNavController().navigate(R.id.action_register_to_home)
+                        findNavController().navigateSafely(
+                            if (it.needsOnboarding) R.id.action_register_to_onboarding
+                            else R.id.action_register_to_home
+                        )
                     }
                     is AuthResult.Error -> {
-                        Toast.makeText(requireContext(), it.message, Toast.LENGTH_LONG).show()
+                        Toast.makeText(requireContext(), it.messageResId, Toast.LENGTH_LONG).show()
                         viewModel.resetState()
                     }
                 }

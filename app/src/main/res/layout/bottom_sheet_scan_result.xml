@@ -50,6 +50,7 @@
                     android:id="@+id/imgResultThumbnail"
                     android:layout_width="64dp"
                     android:layout_height="64dp"
+                    android:contentDescription="@string/scan_preview_description"
                     android:scaleType="centerCrop"
                     tools:src="@drawable/ic_nav_scan" />
 
@@ -64,7 +65,7 @@
                         android:id="@+id/tvResultLabel"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="SAMPAH ORGANIK"
+                        tools:text="SAMPAH ORGANIK"
                         android:textColor="@color/category_organik"
                         android:textSize="18sp"
                         android:textStyle="bold" />
@@ -74,7 +75,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
-                        android:text="Tingkat Akurasi AI: 98.5%"
+                        tools:text="Tingkat Akurasi AI: 98.5%"
                         android:textColor="@color/text_secondary"
                         android:textSize="13sp" />
                 </LinearLayout>
@@ -86,7 +87,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:text="Panduan Pemilahan Sampah 💡"
+            android:text="@string/sorting_guide"
             android:textColor="@color/text_primary"
             android:textSize="15sp"
             android:textStyle="bold" />
@@ -97,7 +98,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
             android:lineSpacingExtra="3dp"
-            android:text="Pisahkan ke tempat sampah HIJAU! Bisa diolah menjadi pupuk kompos."
+            tools:text="Pisahkan ke tempat sampah HIJAU! Bisa diolah menjadi pupuk kompos."
             android:textColor="@color/text_secondary"
             android:textSize="13sp" />
 
@@ -117,7 +118,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:text="Prediksi salah? Laporkan di sini"
+            android:text="@string/feedback_prompt"
             android:textColor="@color/primary"
             android:textSize="12sp"
             android:textStyle="italic" />
@@ -128,7 +129,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
-            android:text="Laporkan Prediksi Salah"
+            android:text="@string/feedback_title"
             android:textSize="14sp"
             app:strokeColor="@color/primary"
             app:cornerRadius="12dp" />
@@ -136,14 +137,15 @@
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnScanAgain"
             android:layout_width="match_parent"
-            android:layout_height="54dp"
+            android:layout_height="wrap_content"
+            android:minHeight="54dp"
             android:layout_marginTop="16dp"
             android:text="@string/btn_scan_again"
             android:textSize="16sp"
             android:textColor="@color/white"
             android:textStyle="bold"
             app:cornerRadius="14dp"
-            app:backgroundTint="@color/primary" />
+            app:backgroundTint="@color/button_primary" />
 
     </LinearLayout>
 

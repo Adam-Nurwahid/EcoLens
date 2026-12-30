@@ -1,13 +1,17 @@
 package com.adam.ecolens.ui.quiz
 
+import android.util.Log
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.adam.ecolens.R
 import com.adam.ecolens.data.model.LeaderboardItem
 import com.adam.ecolens.data.model.QuizLevel
 import com.adam.ecolens.data.repository.AuthRepository
 import com.adam.ecolens.data.repository.QuizRepository
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 
 /**
@@ -29,26 +33,37 @@ class QuizViewModel(
     private val _isLoading = MutableLiveData<Boolean>(false)
     val isLoading: LiveData<Boolean> = _isLoading
 
-    /** Non-null when an error has occurred; null when data is loading or successfully loaded. */
-    private val _errorMessage = MutableLiveData<String?>(null)
-    val errorMessage: LiveData<String?> = _errorMessage
+    /** String resource, non-null when an error has occurred; null when data is loading or successfully loaded. */
+    private val _errorMessage = MutableLiveData<Int?>(null)
+    val errorMessage: LiveData<Int?> = _errorMessage
 
-    init {
-        loadData()
-    }
+    private var loadJob: Job? = null
+    private var loadedUid: String? = null
 
+    /** Called whenever the screen becomes visible. Existing data stays on screen while refreshing. */
     fun loadData() {
         val uid = authRepository.getUid() ?: return
-        _isLoading.value = true
+        if (uid != loadedUid) {
+            _levels.value = emptyList()
+            _leaderboard.value = emptyList()
+        }
+        val hasContent = !_levels.value.isNullOrEmpty()
+        _isLoading.value = !hasContent
         _errorMessage.value = null
-        viewModelScope.launch {
+
+        loadJob?.cancel()
+        loadJob = viewModelScope.launch {
             try {
                 _levels.value = quizRepository.getLevels(uid)
-                _leaderboard.value = quizRepository.getLeaderboard()
-            } catch (e: Exception) {
-                _errorMessage.value = "Ups! Soal tidak bisa dimuat. Periksa internetmu dan coba lagi ya! 😊"
-            } finally {
+                loadedUid = uid
                 _isLoading.value = false
+                _leaderboard.value = quizRepository.getLeaderboard()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.w("QuizViewModel", "Could not load quiz levels", e)
+                _isLoading.value = false
+                if (!hasContent) _errorMessage.value = R.string.error_quiz_load
             }
         }
     }

@@ -4,13 +4,16 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.annotation.IdRes
+import androidx.core.view.doOnLayout
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
-import androidx.navigation.fragment.findNavController
+import com.adam.ecolens.MainActivity
 import com.adam.ecolens.R
 import com.adam.ecolens.data.local.SessionManager
 import com.adam.ecolens.databinding.FragmentHomeBinding
 import com.adam.ecolens.ui.ViewModelFactory
+import com.adam.ecolens.util.formatNumber
 
 /**
  * Home screen — displays user name, total points, and daily tip.
@@ -45,43 +48,45 @@ class HomeFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        binding.tvDailyTip.text = viewModel.getDailyTip()
+        binding.tvDailyTip.text = resources.getStringArray(R.array.daily_tips).random()
 
         // Navigation shortcuts
-        binding.btnBannerScan.setOnClickListener {
-            findNavController().navigate(R.id.action_home_to_learn)
-        }
-        binding.cardShortcutScan.setOnClickListener {
-            findNavController().navigate(R.id.action_home_to_scan)
-        }
-        binding.cardShortcutLearn.setOnClickListener {
-            findNavController().navigate(R.id.action_home_to_learn)
-        }
-        binding.cardShortcutQuiz.setOnClickListener {
-            findNavController().navigate(R.id.action_home_to_quiz)
-        }
+        binding.cardHeroBanner.setOnClickListener { openTab(R.id.navigation_learn) }
+        binding.btnBannerScan.setOnClickListener { openTab(R.id.navigation_learn) }
+        binding.cardShortcutScan.setOnClickListener { openTab(R.id.navigation_scan) }
+        binding.cardShortcutLearn.setOnClickListener { openTab(R.id.navigation_learn) }
+        binding.cardShortcutQuiz.setOnClickListener { openTab(R.id.navigation_quiz) }
 
-        // Observe Firestore user profile (LiveData — replaces Room Flow)
         viewModel.userProfile.observe(viewLifecycleOwner) { profile ->
             profile?.let {
                 binding.tvStudentName.text = it.name
-                binding.tvUserPoints.text = "${it.totalPoints} XP"
+                binding.tvUserPoints.text =
+                    getString(R.string.xp_value, requireContext().formatNumber(it.totalPoints))
             }
         }
 
-        // Start the one-time Dashboard walkthrough after the first complete layout pass
-        // (so every target view has real on-screen coordinates from getLocationOnScreen).
-        val vto = binding.root.viewTreeObserver
-        vto.addOnGlobalLayoutListener(object : android.view.ViewTreeObserver.OnGlobalLayoutListener {
-            override fun onGlobalLayout() {
-                binding.root.viewTreeObserver.removeOnGlobalLayoutListener(this)
-                tutorialManager.showIfNeeded()
+        // Start the one-time walkthrough after the first layout pass, so every target view
+        // has real coordinates. Posted because views must not be added during layout.
+        binding.root.doOnLayout { root ->
+            root.post {
+                if (_binding != null) tutorialManager.showIfNeeded()
             }
-        })
+        }
+    }
+
+    /** Refresh every time the screen is shown, so XP earned in a quiz or scan appears. */
+    override fun onResume() {
+        super.onResume()
+        viewModel.loadData()
+    }
+
+    private fun openTab(@IdRes itemId: Int) {
+        (requireActivity() as MainActivity).openTab(itemId)
     }
 
     override fun onDestroyView() {
         super.onDestroyView()
+        tutorialManager.removeOverlay()
         _binding = null
     }
 }

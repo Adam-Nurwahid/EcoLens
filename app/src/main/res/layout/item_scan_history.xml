@@ -20,10 +20,10 @@
             android:id="@+id/tvHistoryCategoryBadge"
             android:layout_width="40dp"
             android:layout_height="40dp"
-            android:background="@drawable/ic_nav_scan"
+            android:background="@drawable/bg_circle"
             android:backgroundTint="@color/category_organik_light"
             android:gravity="center"
-            android:text="🌱"
+            tools:text="🌱"
             android:textSize="20sp" />
 
         <LinearLayout
@@ -37,7 +37,7 @@
                 android:id="@+id/tvHistoryCategoryName"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Sampah Organik"
+                tools:text="Sampah Organik"
                 android:textColor="@color/category_organik"
                 android:textSize="15sp"
                 android:textStyle="bold" />
@@ -47,16 +47,17 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
-                android:text="22 Juli 2026, 14:30"
+                tools:text="22 Juli 2026, 14:30"
                 android:textColor="@color/text_secondary"
                 android:textSize="12sp" />
         </LinearLayout>
 
         <TextView
             android:id="@+id/tvHistoryConfidence"
+            android:layout_marginStart="8dp"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="98.5%"
+            tools:text="98.5%"
             android:textColor="@color/text_primary"
             android:textSize="14sp"
             android:textStyle="bold" />

@@ -13,6 +13,7 @@ import com.adam.ecolens.databinding.FragmentQuizBinding
 import com.adam.ecolens.ui.ViewModelFactory
 import com.adam.ecolens.ui.quiz.adapter.LeaderboardAdapter
 import com.adam.ecolens.ui.quiz.adapter.LevelAdapter
+import com.adam.ecolens.util.navigateSafely
 
 /**
  * Quiz list screen — shows unlocked levels and the leaderboard.
@@ -55,7 +56,7 @@ class QuizFragment : Fragment() {
             val bundle = Bundle().apply {
                 putInt("levelId", selectedLevel.levelId)
             }
-            findNavController().navigate(R.id.action_quiz_to_play, bundle)
+            findNavController().navigateSafely(R.id.action_quiz_to_play, bundle)
         }
         binding.rvLevels.apply {
             layoutManager = LinearLayoutManager(requireContext())
@@ -89,7 +90,7 @@ class QuizFragment : Fragment() {
         viewModel.errorMessage.observe(viewLifecycleOwner) { msg ->
             if (msg != null) {
                 binding.layoutError.visibility = View.VISIBLE
-                binding.tvErrorMessage.text = msg
+                binding.tvErrorMessage.setText(msg)
                 binding.scrollContent.visibility = View.GONE
                 binding.progressBarQuiz.visibility = View.GONE
             } else {

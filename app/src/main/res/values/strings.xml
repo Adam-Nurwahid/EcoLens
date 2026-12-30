@@ -1,39 +1,196 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">EcoLens</string>
-    <string name="app_tagline">Media Pembelajaran Pengenalan Sampah</string>
-    
-    <!-- Navigation -->
-    <string name="title_home">Beranda</string>
-    <string name="title_learn">Belajar</string>
-    <string name="title_scan">Pindai</string>
-    <string name="title_quiz">Kuis</string>
-    <string name="title_profile">Profil</string>
-    
-    <!-- Auth -->
-    <string name="login_title">Selamat Datang di EcoLens!</string>
-    <string name="login_subtitle">Masuk untuk melanjutkan belajar dan memilah sampah.</string>
-    <string name="username_hint">Nama Pengguna (Username)</string>
-    <string name="password_hint">Kata Sandi (Password)</string>
-    <string name="full_name_hint">Nama Lengkap</string>
-    <string name="btn_login">Masuk</string>
-    <string name="btn_register">Daftar Sekarang</string>
-    <string name="no_account">Belum punya akun? Daftar di sini</string>
-    <string name="have_account">Sudah punya akun? Masuk di sini</string>
-    <string name="register_title">Buat Akun Baru</string>
-    
-    <!-- Scan -->
-    <string name="scan_instruction">Arahkan kamera ke sampah atau pilih dari galeri untuk mendeteksi jenis sampah!</string>
-    <string name="btn_take_photo">Ambil Foto</string>
-    <string name="btn_choose_gallery">Pilih dari Galeri</string>
-    <string name="scan_result_title">Hasil Deteksi AI</string>
-    <string name="btn_scan_again">Pindai Lagi</string>
-    <string name="confidence_label">Tingkat Kepercayaan AI:</string>
-    
-    <!-- Quiz & Education -->
-    <string name="encyclopedia_title">Ensiklopedi Sampah</string>
-    <string name="news_title">Berita Lingkungan</string>
-    <string name="leaderboard_title">Papan Peringkat</string>
-    <string name="btn_start_quiz">Mulai Kuis</string>
-    <string name="logout">Keluar Akun</string>
-    <string name="ai_warning">AI terkadang bisa keliru, bacalah materi untuk memahami sendiri perbedaannya</string>
+    <string name="app_name" translatable="false">EcoLens</string>
+    <string name="app_tagline">Learn to recognise and sort waste</string>
+    <string name="title_home">Home</string>
+    <string name="title_learn">Learn</string>
+    <string name="title_scan">Scan</string>
+    <string name="title_quiz">Quiz</string>
+    <string name="title_profile">Profile</string>
+    <string name="title_onboarding">Before you start</string>
+    <string name="title_quiz_play">Play quiz</string>
+    <string name="action_next">Next</string>
+    <string name="action_skip">Skip</string>
+    <string name="action_send">Send</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_retry">Try again 🔄</string>
+    <string name="action_start_learning">Start learning 🌿</string>
+    <string name="xp_value">%1$s XP</string>
+    <string name="level_value">Level %1$d</string>
+    <string name="login_heading">Welcome to EcoLens!</string>
+    <string name="login_subheading">Log in to keep your progress safe on every device.</string>
+    <string name="login_name_hint">Your name</string>
+    <string name="name_helper">Shown on the leaderboard. A nickname is fine.</string>
+    <string name="email_hint">Email</string>
+    <string name="btn_login">Log in</string>
+    <string name="btn_google">Continue with Google</string>
+    <string name="login_or">or</string>
+    <string name="forgot_password">Forgot password?</string>
+    <string name="password_reset_sent">If this email has an account, a link to reset the password is on its way. Check your spam folder too.</string>
+    <string name="error_email_invalid">Enter a valid email address.</string>
+    <string name="error_email_for_reset">Enter your email above first, then tap “Forgot password?” again.</string>
+    <string name="error_password_empty">Enter your password.</string>
+    <string name="error_password_short">Use a password of at least 8 characters.</string>
+    <string name="error_wrong_credentials">The email or password is incorrect.</string>
+    <string name="error_email_in_use">This email already has an account. Log in instead.</string>
+    <string name="error_too_many_requests">Too many attempts. Please wait a moment and try again.</string>
+    <string name="error_google_unavailable">Google sign-in is not available on this phone. Use your email instead.</string>
+    <string name="welcome_user">Welcome, %1$s! 🌿</string>
+    <string name="account_created">Account created! Welcome, %1$s!</string>
+    <string name="password_hint">Password</string>
+    <string name="btn_register">Sign up</string>
+    <string name="no_account">No account yet? Sign up here</string>
+    <string name="have_account">Already have an account? Log in here</string>
+    <string name="register_title">Create an account</string>
+    <string name="error_name_empty">Please enter your name.</string>
+    <string name="error_no_internet">No internet connection. Check it and try again.</string>
+    <string name="error_login_failed">Could not log in. Please try again.</string>
+    <string name="onboarding_title">Before you start 🌿</string>
+    <string name="onboarding_subtitle">Help us get to know you by answering a few short questions.</string>
+    <string name="onboarding_step">Question %1$d of %2$d</string>
+    <string name="onboarding_bonus">+%1$d bonus points from the survey! 🎉</string>
+    <string name="home_greeting">Hello, Eco Hero! 👋</string>
+    <string name="home_banner_title">Sort your waste,\nprotect our Earth! 🌍</string>
+    <string name="home_banner_subtitle">Point your camera at waste and let AI identify it!</string>
+    <string name="home_features">Main features ✨</string>
+    <string name="home_learn_sub">Eco facts</string>
+    <string name="home_scan">AI Scan</string>
+    <string name="home_scan_sub">Fast detection</string>
+    <string name="home_quiz">Fun Quiz</string>
+    <string name="home_quiz_sub">Earn XP!</string>
+    <string name="home_tip_title">Did you know? 🌿💡</string>
+    <string name="tutorial_step">Step %1$d of %2$d</string>
+    <string name="tutorial_finish">Let\'s go! 🌿</string>
+    <string name="tutorial_points">These are your XP points! The more you learn and play quizzes, the higher your score. 🌟</string>
+    <string name="tutorial_learn">Learn: discover the types of waste and how to handle each one properly. 📚</string>
+    <string name="tutorial_scan">AI Scan: point your camera at waste and let AI identify it in an instant! 🔍</string>
+    <string name="tutorial_quiz">Fun Quiz: test what you know about waste and the environment, and collect XP! 🎮</string>
+    <string name="tutorial_banner">Tap this banner any time to jump straight into learning with EcoLens. 🌿</string>
+    <string name="category_organic">Organic waste</string>
+    <string name="category_inorganic">Inorganic waste</string>
+    <string name="category_hazardous">Hazardous waste</string>
+    <string name="category_organic_short">Organic</string>
+    <string name="category_inorganic_short">Inorganic</string>
+    <string name="category_hazardous_short">Hazardous</string>
+    <string name="disposal_tip_organic">Put it in the organic or food-waste bin. It can be turned into compost for plants. Bin colours differ between countries, so check the label.</string>
+    <string name="disposal_tip_inorganic">Rinse it and put it in the recycling bin if your area accepts it. Bin colours differ between countries, so check the label.</string>
+    <string name="disposal_tip_hazardous">Keep it apart from all other waste! Take it to a hazardous-waste or e-waste collection point near you.</string>
+    <string name="scan_title">AI Waste Scan 📸</string>
+    <string name="scan_instruction">Point your camera at waste or choose a photo from your gallery to identify the type of waste!</string>
+    <string name="scan_no_photo">No photo selected yet</string>
+    <string name="scan_no_photo_hint">Tap a button below to start</string>
+    <string name="scan_preview_description">Waste photo preview</string>
+    <string name="btn_take_photo">Take a photo</string>
+    <string name="btn_choose_gallery">Choose from gallery</string>
+    <string name="ai_warning">AI can sometimes be wrong. Read the learning material to understand the differences yourself.</string>
+    <string name="scan_result_title">AI detection result</string>
+    <string name="confidence_value">AI confidence: %1$s</string>
+    <string name="label_value">%1$s: %2$s</string>
+    <string name="probabilities_detail">All categories: %1$s</string>
+    <string name="sorting_guide">How to dispose of it 💡</string>
+    <string name="btn_scan_again">Scan again</string>
+    <string name="error_process_image">This image could not be processed. Please try another one.</string>
+    <string name="error_no_camera">No camera app was found on this device.</string>
+    <string name="error_no_gallery">No gallery app was found on this device.</string>
+    <string name="feedback_prompt">Wrong prediction? Let us know</string>
+    <string name="feedback_title">Report a wrong prediction</string>
+    <string name="feedback_choose_category">Choose the correct category:</string>
+    <string name="feedback_note_hint">Extra notes (optional)</string>
+    <string name="feedback_thanks">Thank you for your feedback! 🙏</string>
+    <string name="learn_title">Learning Centre</string>
+    <string name="learn_subtitle">A complete guide to sorting waste.</string>
+    <string name="encyclopedia_title">Waste encyclopedia</string>
+    <string name="read_more">Read more ▾</string>
+    <string name="read_less">Close ▴</string>
+    <string name="quiz_title">Quiz &amp; Challenges 🏆</string>
+    <string name="quiz_subtitle">Test your knowledge, collect XP and become an Eco Hero!</string>
+    <string name="quiz_levels">Quiz levels</string>
+    <string name="leaderboard_title">Top players 🌟</string>
+    <string name="reached_level">Reached level %1$d</string>
+    <string name="level_locked">Finish the previous level to unlock this one.</string>
+    <string name="stars_description">%1$d of %2$d correct</string>
+    <string name="question_progress">Question %1$d of %2$d</string>
+    <string name="action_check_answer">Check answer</string>
+    <string name="action_next_question">Next question</string>
+    <string name="action_see_result">See result</string>
+    <string name="answer_correct">Correct! 🎉 (+%1$d XP)</string>
+    <string name="answer_wrong">Not quite 😅</string>
+    <string name="quiz_finished">Quiz complete!</string>
+    <string name="final_score">Final score: %1$d / 100</string>
+    <string name="quiz_result_message">%1$d/%2$d correct • Well done, you finished this level! 🎉</string>
+    <string name="back_to_levels">Back to levels</string>
+    <string name="error_quiz_load">Oops! The quiz could not be loaded. Check your internet and try again! 😊</string>
+    <string name="error_question_load">The questions could not be loaded. Check your internet and try again! 🌐</string>
+    <string name="profile_waste_types">Types of waste you have checked</string>
+    <string name="profile_history">Recent scans</string>
+    <string name="profile_history_empty">No scans yet.</string>
+    <string name="category_stat">%1$s: %2$s (%3$s)</string>
+    <string name="language">Language</string>
+    <string name="language_system">Phone language</string>
+    <string name="logout">Log out</string>
+    <string name="enc_label_3r">The 3Rs</string>
+    <string name="enc_organic_title">About organic waste</string>
+    <string name="enc_organic_desc">Plant and food leftovers that rot naturally.</string>
+    <string name="enc_organic_content">Organic waste comes from living things, such as food scraps, vegetables, fruit and dry leaves. Microorganisms in the soil break it down naturally.\n\n🌱 What to do with it:\n1. Put it in the organic or food-waste bin.\n2. Turn it into compost for plants.\n3. Use a simple composter at home or at school.</string>
+    <string name="enc_inorganic_title">About inorganic waste</string>
+    <string name="enc_inorganic_desc">Man-made waste (plastic, cans, glass) that is hard to break down.</string>
+    <string name="enc_inorganic_content">Inorganic waste comes from manufactured products such as plastic bottles, drink cans, polystyrene containers and straws. It does not rot, or takes hundreds of years to break down.\n\n♻️ What to do with it:\n1. Collect it in the recycling bin.\n2. Rinse out food and drink before storing containers.\n3. Turn it into crafts (reuse) or take it to a recycling centre (recycle).</string>
+    <string name="enc_hazardous_title">About hazardous waste</string>
+    <string name="enc_hazardous_desc">Batteries, lamps and expired medicine that can harm your health.</string>
+    <string name="enc_hazardous_content">Hazardous waste contains dangerous substances such as mercury, lead and acids. Thrown away carelessly, it can poison soil and drinking water.\n\n⚠️ What to do with it:\n1. Keep it in a separate, clearly marked container.\n2. NEVER burn it or throw it into a river!\n3. Take it to the nearest hazardous-waste or e-waste collection point.</string>
+    <string name="enc_reduce_title">The 3Rs: Reduce</string>
+    <string name="enc_reduce_desc">The first step: prevent waste in your daily life.</string>
+    <string name="enc_reduce_content">Reduce means using fewer things that may end up as waste. It is the best and most effective step, because the waste is never created in the first place.\n\n📉 Ways to reduce:\n1. Bring your own cloth bag when shopping.\n2. Carry a refillable bottle and food container.\n3. Say no to plastic straws and single-use bags.\n4. Buy only what you need, so nothing is left over.</string>
+    <string name="enc_reuse_title">The 3Rs: Reuse</string>
+    <string name="enc_reuse_desc">Use things again while they are still good, without reprocessing.</string>
+    <string name="enc_reuse_content">Reuse means using old items again without reshaping them or processing them in a factory. Using things repeatedly makes them last longer.\n\n🔄 Ways to reuse:\n1. Turn old bottles or basins into plant pots.\n2. Keep spices in empty jam jars.\n3. Donate clothes and books that are still in good condition.\n4. Use old cardboard boxes for storage at home.</string>
+    <string name="enc_recycle_title">The 3Rs: Recycle</string>
+    <string name="enc_recycle_desc">Turn waste into new, useful products.</string>
+    <string name="enc_recycle_content">Recycle means processing waste into new, useful products. It usually involves sorting, cleaning, shredding and remoulding.\n\n♻️ Ways to recycle:\n1. Turn food scraps and dry leaves into compost (organic recycling).\n2. Take plastic bottles to a recycling centre to be melted into pellets.\n3. Turn waste paper into recycled paper or crafts.\n4. Melt down aluminium cans to make new packaging.</string>
+
+    <string-array name="daily_tips">
+        <item>💡 Old plastic bottles can be recycled into fabric fibres for new clothes and bags!</item>
+        <item>🌱 Banana peel and vegetable scraps can become compost that feeds the soil in your garden.</item>
+        <item>⚠️ Never put used batteries in a normal bin. They contain toxic chemicals!</item>
+        <item>♻️ Always rinse plastic bottles and cans before recycling them, so they do not smell.</item>
+        <item>🎒 Use a cloth bag when shopping to cut down on plastic waste.</item>
+    </string-array>
+
+    <string-array name="onboarding_questions">
+        <item>Do you know the difference between organic and inorganic waste?</item>
+        <item>Do you sort your waste at home?</item>
+        <item>How often do you recycle?</item>
+        <item>Do you know how to handle hazardous waste?</item>
+        <item>What do you want to use EcoLens for?</item>
+    </string-array>
+
+    <string-array name="onboarding_options_1">
+        <item>✅  Yes, I do</item>
+        <item>🤔  Not sure</item>
+        <item>❌  Not yet</item>
+    </string-array>
+
+    <string-array name="onboarding_options_2">
+        <item>✅  Always</item>
+        <item>🔄  Sometimes</item>
+        <item>❌  Never</item>
+    </string-array>
+
+    <string-array name="onboarding_options_3">
+        <item>✅  Often</item>
+        <item>🔄  Rarely</item>
+        <item>❌  Never</item>
+    </string-array>
+
+    <string-array name="onboarding_options_4">
+        <item>✅  Yes, I do</item>
+        <item>🤔  I have heard of it</item>
+        <item>❌  Not yet</item>
+    </string-array>
+
+    <string-array name="onboarding_options_5">
+        <item>📚  Learn about the environment</item>
+        <item>🔍  Identify waste</item>
+        <item>🎮  Play quizzes</item>
+    </string-array>
 </resources>

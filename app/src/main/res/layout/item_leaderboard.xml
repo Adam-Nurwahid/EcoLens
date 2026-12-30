@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginBottom="10dp"
@@ -19,10 +20,10 @@
             android:id="@+id/tvRankNumber"
             android:layout_width="32dp"
             android:layout_height="32dp"
-            android:background="@drawable/ic_nav_scan"
+            android:background="@drawable/bg_circle"
             android:backgroundTint="@color/primary_container"
             android:gravity="center"
-            android:text="1"
+            tools:text="1"
             android:textColor="@color/primary_dark"
             android:textSize="14sp"
             android:textStyle="bold" />
@@ -36,9 +37,11 @@
 
             <TextView
                 android:id="@+id/tvLeaderboardName"
+                android:ellipsize="end"
+                android:maxLines="2"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Nama Siswa"
+                tools:text="Nama Siswa"
                 android:textColor="@color/text_primary"
                 android:textSize="15sp"
                 android:textStyle="bold" />
@@ -47,16 +50,17 @@
                 android:id="@+id/tvLeaderboardLevel"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Mencapai Level 3"
+                tools:text="Mencapai Level 3"
                 android:textColor="@color/text_secondary"
                 android:textSize="12sp" />
         </LinearLayout>
 
         <TextView
             android:id="@+id/tvLeaderboardPoints"
+            android:layout_marginStart="8dp"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="350 XP"
+            tools:text="350 XP"
             android:textColor="@color/primary"
             android:textSize="15sp"
             android:textStyle="bold" />

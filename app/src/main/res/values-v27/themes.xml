@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dark navigation bar icons exist from Android 8.1; older versions keep the black bar. -->
+    <style name="Theme.EcoLens" parent="Base.Theme.EcoLens">
+        <item name="android:navigationBarColor">@color/card_surface</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+</resources>

@@ -39,13 +39,6 @@ class ScanRepository(
     }
 
     /**
-     * Returns the total number of scans recorded for [uid].
-     */
-    suspend fun getTotalScans(uid: String): Int {
-        return firestoreRepository.getScanCount(uid)
-    }
-
-    /**
      * Computes category breakdown statistics from a list of [ScanRecord]s.
      * Aggregated locally from the fetched list to avoid extra Firestore queries.
      */

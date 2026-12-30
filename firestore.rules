@@ -1,0 +1,53 @@
+rules_version = '2';
+
+// USULAN aturan keamanan untuk EcoLens. Belum diterapkan otomatis: bandingkan dulu dengan aturan
+// yang aktif di Firebase Console > Firestore Database > Rules, lalu uji di Rules Playground.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Akun sungguhan (Google atau email), bukan login anonim versi lama.
+    function signedIn() {
+      return request.auth != null
+        && request.auth.token.firebase.sign_in_provider != 'anonymous';
+    }
+    function isOwner(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+    // Akun lama yang memakai nama sebagai ID dan belum dipindahkan.
+    function isUnclaimedLegacy(uid) {
+      let user = get(/databases/$(database)/documents/users/$(uid)).data;
+      return !('ownerUid' in user) && !('migratedTo' in user);
+    }
+
+    match /users/{uid} {
+      // Papan peringkat membaca profil pengguna lain. Jangan simpan email di dokumen ini.
+      allow read: if signedIn();
+      allow create: if isOwner(uid) && request.resource.data.ownerUid == uid;
+      allow update: if isOwner(uid) && request.resource.data.ownerUid == uid;
+
+      // SEMENTARA: memindahkan akun lama. Hapus bagian ini setelah semua pengguna pindah.
+      allow update: if signedIn()
+        && !('ownerUid' in resource.data)
+        && !('migratedTo' in resource.data)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['migratedTo'])
+        && request.resource.data.migratedTo == request.auth.uid;
+
+      match /{collection}/{document} {
+        allow read, write: if isOwner(uid);
+        // SEMENTARA: lihat catatan di atas.
+        allow read: if signedIn() && isUnclaimedLegacy(uid);
+      }
+    }
+
+    match /quiz_levels/{level} {
+      allow read: if signedIn();
+      match /questions/{question} {
+        allow read: if signedIn();
+      }
+    }
+
+    match /scanFeedback/{report} {
+      allow create: if signedIn() && request.resource.data.uid == request.auth.uid;
+    }
+  }
+}

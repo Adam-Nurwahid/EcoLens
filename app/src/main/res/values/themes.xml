@@ -1,12 +1,13 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
+<resources>
     <!-- Base application theme. -->
-    <style name="Base.Theme.EcoLens" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
+    <style name="Base.Theme.EcoLens" parent="Theme.Material3.Light.NoActionBar">
+        <!-- Light only: the app's colours and illustrations are designed for a light background.
+             With DayNight, dark-mode phones got dark text on dark dialogs. -->
         <item name="colorPrimary">@color/primary</item>
         <item name="colorOnPrimary">@color/white</item>
         <item name="colorPrimaryContainer">@color/primary_container</item>
         <item name="colorOnPrimaryContainer">@color/on_primary_container</item>
-        <item name="android:statusBarColor">@color/primary_dark</item>
+        <item name="android:statusBarColor">@color/bg_light</item>
         <item name="android:windowBackground">@color/bg_light</item>
 
         <!-- Text & Surface Colors -->
@@ -25,9 +26,6 @@
 
         <!-- Tambahkan baris ini untuk membuat ikon status bar menjadi gelap -->
         <item name="android:windowLightStatusBar">true</item>
-
-        <!-- Opsional: Jika Navigation Bar (tombol back/home di bawah) juga terang -->
-        <item name="android:windowLightNavigationBar" tools:targetApi="O_MR1">true</item>
     </style>
     <style name="Theme.BottomNavIndicatorGreen" parent="">
         <!-- Warna kapsul indikator (ganti @color/green dengan warna hijau kodemu) -->

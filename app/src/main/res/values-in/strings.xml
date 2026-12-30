@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_tagline">Media Pembelajaran Pengenalan Sampah</string>
+    <string name="title_home">Beranda</string>
+    <string name="title_learn">Belajar</string>
+    <string name="title_scan">Pindai</string>
+    <string name="title_quiz">Kuis</string>
+    <string name="title_profile">Profil</string>
+    <string name="title_onboarding">Kenalan Dulu</string>
+    <string name="title_quiz_play">Main Kuis</string>
+    <string name="action_next">Lanjut</string>
+    <string name="action_skip">Lewati</string>
+    <string name="action_send">Kirim</string>
+    <string name="action_cancel">Batal</string>
+    <string name="action_retry">Coba Lagi 🔄</string>
+    <string name="action_start_learning">Mulai Belajar 🌿</string>
+    <string name="xp_value">%1$s XP</string>
+    <string name="level_value">Level %1$d</string>
+    <string name="login_heading">Selamat Datang di EcoLens!</string>
+    <string name="login_subheading">Masuk supaya progres belajarmu aman di semua perangkat.</string>
+    <string name="login_name_hint">Nama kamu</string>
+    <string name="name_helper">Tampil di papan peringkat. Nama panggilan juga boleh.</string>
+    <string name="email_hint">Email</string>
+    <string name="btn_login">Masuk</string>
+    <string name="btn_google">Lanjutkan dengan Google</string>
+    <string name="login_or">atau</string>
+    <string name="forgot_password">Lupa kata sandi?</string>
+    <string name="password_reset_sent">Jika email ini punya akun, tautan untuk mengganti kata sandi sedang dikirim. Periksa juga folder spam.</string>
+    <string name="error_email_invalid">Masukkan alamat email yang benar.</string>
+    <string name="error_email_for_reset">Isi email di atas dulu, lalu ketuk “Lupa kata sandi?” lagi.</string>
+    <string name="error_password_empty">Masukkan kata sandi.</string>
+    <string name="error_password_short">Gunakan kata sandi minimal 8 karakter.</string>
+    <string name="error_wrong_credentials">Email atau kata sandi salah.</string>
+    <string name="error_email_in_use">Email ini sudah punya akun. Silakan masuk.</string>
+    <string name="error_too_many_requests">Terlalu banyak percobaan. Tunggu sebentar lalu coba lagi.</string>
+    <string name="error_google_unavailable">Login Google tidak tersedia di HP ini. Gunakan email.</string>
+    <string name="welcome_user">Selamat datang, %1$s! 🌿</string>
+    <string name="account_created">Akun berhasil dibuat! Selamat datang, %1$s!</string>
+    <string name="password_hint">Kata Sandi (Password)</string>
+    <string name="btn_register">Daftar Sekarang</string>
+    <string name="no_account">Belum punya akun? Daftar di sini</string>
+    <string name="have_account">Sudah punya akun? Masuk di sini</string>
+    <string name="register_title">Buat Akun Baru</string>
+    <string name="error_name_empty">Nama tidak boleh kosong.</string>
+    <string name="error_no_internet">Tidak ada koneksi internet. Periksa lalu coba lagi.</string>
+    <string name="error_login_failed">Login gagal. Silakan coba lagi.</string>
+    <string name="onboarding_title">Sebelum Mulai Belajar 🌿</string>
+    <string name="onboarding_subtitle">Bantu kami mengenalmu lebih baik dengan menjawab beberapa pertanyaan singkat.</string>
+    <string name="onboarding_step">Pertanyaan %1$d dari %2$d</string>
+    <string name="onboarding_bonus">+%1$d poin bonus dari survei! 🎉</string>
+    <string name="home_greeting">Halo, Pahlawan Lingkungan! 👋</string>
+    <string name="home_banner_title">Pilah Sampahmu,\nJaga Bumi Kita! 🌍</string>
+    <string name="home_banner_subtitle">Arahkan kamera ke sampah untuk deteksi AI seru!</string>
+    <string name="home_features">Fitur Utama ✨</string>
+    <string name="home_learn_sub">Ilmu Green</string>
+    <string name="home_scan">Pindai AI</string>
+    <string name="home_scan_sub">Deteksi Cepat</string>
+    <string name="home_quiz">Kuis Seru</string>
+    <string name="home_quiz_sub">Dapat XP!</string>
+    <string name="home_tip_title">Tahukah Kamu? 🌿💡</string>
+    <string name="tutorial_step">Langkah %1$d dari %2$d</string>
+    <string name="tutorial_finish">Mulai Sekarang! 🌿</string>
+    <string name="tutorial_points">Ini poin XP-mu! Semakin banyak belajar dan ikut kuis, semakin tinggi skormu. Semangat! 🌟</string>
+    <string name="tutorial_learn">Belajar: temukan materi seru tentang jenis-jenis sampah dan cara mengelolanya dengan benar. 📚</string>
+    <string name="tutorial_scan">Pindai AI: arahkan kameramu ke sampah dan biarkan AI mendeteksi jenisnya secara instan! 🔍</string>
+    <string name="tutorial_quiz">Kuis Seru: uji pengetahuanmu tentang sampah dan lingkungan, lalu kumpulkan XP sebanyak-banyaknya! 🎮</string>
+    <string name="tutorial_banner">Ketuk banner ini kapan saja untuk langsung mulai belajar bersama EcoLens. 🌿</string>
+    <string name="category_organic">Sampah Organik</string>
+    <string name="category_inorganic">Sampah Anorganik</string>
+    <string name="category_hazardous">Sampah B3 (Berbahaya &amp; Beracun)</string>
+    <string name="category_organic_short">Organik</string>
+    <string name="category_inorganic_short">Anorganik</string>
+    <string name="category_hazardous_short">B3</string>
+    <string name="disposal_tip_organic">Pisahkan ke tempat sampah HIJAU! Bisa diolah menjadi pupuk kompos untuk tanaman.</string>
+    <string name="disposal_tip_inorganic">Pisahkan ke tempat sampah KUNING/BIRU! Bersihkan lalu kumpulkan untuk didaur ulang (recycle).</string>
+    <string name="disposal_tip_hazardous">Pisahkan ke tempat sampah MERAH! Jangan dicampur dengan sampah lain dan serahkan ke drop-point e-waste.</string>
+    <string name="scan_title">Pindai Sampah AI 📸</string>
+    <string name="scan_instruction">Arahkan kamera ke sampah atau pilih dari galeri untuk mendeteksi jenis sampah!</string>
+    <string name="scan_no_photo">Belum Ada Foto Dipilih</string>
+    <string name="scan_no_photo_hint">Tekan tombol di bawah untuk mulai</string>
+    <string name="scan_preview_description">Pratinjau foto sampah</string>
+    <string name="btn_take_photo">Ambil Foto</string>
+    <string name="btn_choose_gallery">Pilih dari Galeri</string>
+    <string name="ai_warning">AI terkadang bisa keliru, bacalah materi untuk memahami sendiri perbedaannya</string>
+    <string name="scan_result_title">Hasil Deteksi AI</string>
+    <string name="confidence_value">Tingkat Keyakinan AI: %1$s</string>
+    <string name="label_value">%1$s: %2$s</string>
+    <string name="probabilities_detail">Probabilitas Kelas: %1$s</string>
+    <string name="sorting_guide">Panduan Pemilahan Sampah 💡</string>
+    <string name="btn_scan_again">Pindai Lagi</string>
+    <string name="error_process_image">Gambar tidak bisa diproses. Coba gambar lain.</string>
+    <string name="error_no_camera">Aplikasi kamera tidak ditemukan di perangkat ini.</string>
+    <string name="error_no_gallery">Aplikasi galeri tidak ditemukan di perangkat ini.</string>
+    <string name="feedback_prompt">Prediksi salah? Laporkan di sini</string>
+    <string name="feedback_title">Laporkan Prediksi Salah</string>
+    <string name="feedback_choose_category">Pilih kategori yang benar:</string>
+    <string name="feedback_note_hint">Catatan tambahan (opsional)</string>
+    <string name="feedback_thanks">Terima kasih atas masukannya! 🙏</string>
+    <string name="learn_title">Pusat Edukasi</string>
+    <string name="learn_subtitle">Pelajari panduan pemilahan sampah dengan lengkap.</string>
+    <string name="encyclopedia_title">Ensiklopedi Jenis Sampah</string>
+    <string name="read_more">Baca Selengkapnya ▾</string>
+    <string name="read_less">Tutup ▴</string>
+    <string name="quiz_title">Kuis &amp; Tantangan 🏆</string>
+    <string name="quiz_subtitle">Uji pengetahuanmu, kumpulkan XP, dan jadilah Pahlawan Lingkungan!</string>
+    <string name="quiz_levels">Daftar Level Kuis</string>
+    <string name="leaderboard_title">Papan Peringkat Siswa Top 🌟</string>
+    <string name="reached_level">Mencapai Level %1$d</string>
+    <string name="level_locked">Selesaikan level sebelumnya untuk membuka level ini.</string>
+    <string name="stars_description">%1$d dari %2$d benar</string>
+    <string name="question_progress">Soal %1$d dari %2$d</string>
+    <string name="action_check_answer">Periksa Jawaban</string>
+    <string name="action_next_question">Lanjut ke Soal Berikutnya</string>
+    <string name="action_see_result">Lihat Hasil</string>
+    <string name="answer_correct">Jawabanmu Benar! 🎉 (+%1$d XP)</string>
+    <string name="answer_wrong">Jawaban Kurang Tepat 😅</string>
+    <string name="quiz_finished">Kuis Selesai!</string>
+    <string name="final_score">Skor Akhir: %1$d / 100</string>
+    <string name="quiz_result_message">%1$d/%2$d benar • Selamat! Kamu berhasil menyelesaikan level ini! 🎉</string>
+    <string name="back_to_levels">Ke Daftar Level</string>
+    <string name="error_quiz_load">Ups! Soal tidak bisa dimuat. Periksa internetmu dan coba lagi ya! 😊</string>
+    <string name="error_question_load">Soal tidak bisa dimuat. Periksa internetmu dan coba lagi! 🌐</string>
+    <string name="profile_waste_types">Jenis sampah yang pernah dicek</string>
+    <string name="profile_history">Riwayat Pindaian Terbaru</string>
+    <string name="profile_history_empty">Belum ada riwayat pemindaian.</string>
+    <string name="category_stat">%1$s: %2$s (%3$s)</string>
+    <string name="language">Bahasa</string>
+    <string name="language_system">Bahasa HP</string>
+    <string name="logout">Keluar Akun</string>
+    <string name="enc_label_3r">Konsep 3R</string>
+    <string name="enc_organic_title">Mengenal Sampah Organik</string>
+    <string name="enc_organic_desc">Sampah sisa tumbuhan &amp; makanan yang bisa membusuk alami.</string>
+    <string name="enc_organic_content">Sampah organik berasal dari sisa-sisa makhluk hidup seperti makanan, sayuran, buah-buahan, dan daun kering. Jenis sampah ini mudah membusuk secara alami oleh bantuan mikroorganisme tanah.\n\n🌱 Cara Pengolahan:\n1. Pisahkan ke tempat sampah warna HIJAU.\n2. Olah menjadi pupuk kompos untuk tanaman.\n3. Gunakan komposter sederhana di rumah atau sekolah.</string>
+    <string name="enc_inorganic_title">Mengenal Sampah Anorganik</string>
+    <string name="enc_inorganic_desc">Sampah buatan manusia (plastik, kaleng, kaca) yang sulit diurai.</string>
+    <string name="enc_inorganic_content">Sampah anorganik dihasilkan dari proses industri buatan manusia seperti botol plastik, kaleng minuman, wadah stirofoam, dan sedotan. Sampah ini tidak dapat membusuk atau membutuhkan ratusan tahun untuk terurai.\n\n♻️ Cara Pengolahan:\n1. Kumpulkan di wadah sampah warna KUNING atau BIRU.\n2. Bersihkan sisa minuman/makanan di wadah sebelum disimpan.\n3. Kreasikan menjadi kerajinan (Reuse) atau kirim ke Bank Sampah (Recycle).</string>
+    <string name="enc_hazardous_title">Mengenal Sampah B3 (Bahaya &amp; Beracun)</string>
+    <string name="enc_hazardous_desc">Baterai, lampu, obat kedaluwarsa yang berdampak buruk pada kesehatan.</string>
+    <string name="enc_hazardous_content">Sampah B3 (Bahan Berbahaya dan Beracun) mengandung zat kimia berbahaya seperti raksa, timbal, dan asam yang dapat mencemari tanah dan sumber air minum jika dibuang sembarangan.\n\n⚠️ Cara Pengolahan:\n1. Masukkan ke wadah khusus tempat sampah warna MERAH.\n2. JANGAN dibakar atau dibuang ke sungai!\n3. Serahkan ke TPS B3 / Drop Point E-Waste terdekat.</string>
+    <string name="enc_reduce_title">Konsep 3R: Reduce (Mengurangi)</string>
+    <string name="enc_reduce_desc">Langkah awal mencegah timbulnya sampah dari aktivitas harian.</string>
+    <string name="enc_reduce_content">Reduce berarti mengurangi penggunaan barang-barang yang berpotensi menjadi sampah. Ini adalah langkah terbaik dan paling efektif dalam pengelolaan sampah karena mencegah sampah tercipta sejak awal.\n\n📉 Contoh Aksi Reduce:\n1. Membawa kantong belanja kain sendiri saat berbelanja.\n2. Membawa botol minum (tumbler) dan wadah makan sendiri.\n3. Menolak penggunaan sedotan plastik atau kantong sekali pakai.\n4. Membeli barang sesuai kebutuhan untuk menghindari sampah sisa makanan/barang.</string>
+    <string name="enc_reuse_title">Konsep 3R: Reuse (Menggunakan Kembali)</string>
+    <string name="enc_reuse_desc">Memanfaatkan kembali barang yang masih layak tanpa proses olah balik.</string>
+    <string name="enc_reuse_content">Reuse adalah kegiatan menggunakan kembali barang-barang bekas tanpa perlu mengubah bentuk atau memprosesnya secara industri. Dengan memanfaatkan barang secara berulang, kita memperpanjang umur pakai barang tersebut.\n\n🔄 Contoh Aksi Reuse:\n1. Menggunakan kembali botol/baskom bekas untuk pot tanaman.\n2. Menggunakan botol kaca sisa selai sebagai tempat bumbu dapur.\n3. Menyumbangkan baju bekas layak pakai atau buku bacaan yang tidak terpakai.\n4. Memanfaatkan kardus bekas menjadi kotak penyimpanan di rumah.</string>
+    <string name="enc_recycle_title">Konsep 3R: Recycle (Mendaur Ulang)</string>
+    <string name="enc_recycle_desc">Mengolah sampah menjadi produk baru yang berguna.</string>
+    <string name="enc_recycle_content">Recycle adalah proses mengolah kembali sampah/bahan bekas menjadi barang atau produk baru yang memiliki nilai guna. Biasanya melibatkan proses pemilahan, pembersihan, penghancuran, dan pencetakan ulang.\n\n♻️ Contoh Aksi Recycle:\n1. Mengolah sisa makanan &amp; daun kering menjadi pupuk kompos (Recycle Organik).\n2. Mengirim botol plastik bekas ke Bank Sampah untuk dilebur jadi biji plastik.\n3. Mendaur ulang kertas bekas menjadi kertas daur ulang atau kerajinan tangan.\n4. Peleburan kaleng aluminium bekas menjadi kemasan baru.</string>
+
+    <string-array name="daily_tips">
+        <item>💡 Botol plastik bekas bisa didaur ulang menjadi serat kain untuk baju atau tas baru!</item>
+        <item>🌱 Sampah kulit pisang dan sisa sayur bisa diolah menjadi pupuk kompos untuk menyuburkan tanah sekolah.</item>
+        <item>⚠️ Jangan pernah membuang baterai bekas di tempat sampah biasa karena mengandung bahan kimia B3 beracun!</item>
+        <item>♻️ Selalu bilas botol plastik atau kaleng minuman sebelum disetorkan ke bank sampah agar tidak bau.</item>
+        <item>🎒 Gunakan tas kain ramah lingkungan saat berbelanja untuk mengurangi timbulan sampah plastik.</item>
+    </string-array>
+
+    <string-array name="onboarding_questions">
+        <item>Apakah kamu tahu perbedaan sampah organik dan anorganik?</item>
+        <item>Apakah kamu sudah terbiasa memilah sampah di rumah?</item>
+        <item>Seberapa sering kamu mendaur ulang sampah?</item>
+        <item>Apakah kamu tahu cara menangani sampah B3 (berbahaya)?</item>
+        <item>Apa tujuanmu menggunakan EcoLens?</item>
+    </string-array>
+
+    <string-array name="onboarding_options_1">
+        <item>✅  Ya, tahu</item>
+        <item>🤔  Kurang yakin</item>
+        <item>❌  Belum tahu</item>
+    </string-array>
+
+    <string-array name="onboarding_options_2">
+        <item>✅  Selalu</item>
+        <item>🔄  Kadang-kadang</item>
+        <item>❌  Belum pernah</item>
+    </string-array>
+
+    <string-array name="onboarding_options_3">
+        <item>✅  Sering</item>
+        <item>🔄  Jarang</item>
+        <item>❌  Tidak pernah</item>
+    </string-array>
+
+    <string-array name="onboarding_options_4">
+        <item>✅  Ya, tahu</item>
+        <item>🤔  Pernah dengar</item>
+        <item>❌  Belum tahu</item>
+    </string-array>
+
+    <string-array name="onboarding_options_5">
+        <item>📚  Belajar tentang lingkungan</item>
+        <item>🔍  Mengidentifikasi sampah</item>
+        <item>🎮  Bermain kuis</item>
+    </string-array>
+</resources>

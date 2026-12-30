@@ -1,18 +1,20 @@
 package com.adam.ecolens.ui.scan
 
-import android.graphics.Bitmap
+import android.content.ActivityNotFoundException
 import android.net.Uri
 import android.os.Bundle
-import android.provider.MediaStore
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.content.FileProvider
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
+import com.adam.ecolens.R
 import com.adam.ecolens.databinding.FragmentScanBinding
 import com.adam.ecolens.ui.ViewModelFactory
+import java.io.File
 
 class ScanFragment : Fragment() {
 
@@ -23,16 +25,17 @@ class ScanFragment : Fragment() {
         ViewModelFactory(requireContext())
     }
 
-    // Ambil gambar dari galeri (Preserved from verified MainActivity implementation)
+    // Ambil gambar dari galeri
     private val pickImageLauncher =
         registerForActivityResult(ActivityResultContracts.GetContent()) { uri: Uri? ->
-            uri?.let { loadBitmapFromUri(it) }
+            uri?.let { viewModel.processImage(it) }
         }
 
-    // Ambil foto langsung dari kamera (thumbnail, preserved from verified MainActivity implementation)
+    // Ambil foto ukuran penuh dari kamera. The file name is fixed, so the photo is still found
+    // if Android closes this app while the camera is open (common on low-memory phones).
     private val takePictureLauncher =
-        registerForActivityResult(ActivityResultContracts.TakePicturePreview()) { bitmap: Bitmap? ->
-            bitmap?.let { onImageReady(it) }
+        registerForActivityResult(ActivityResultContracts.TakePicture()) { saved: Boolean ->
+            if (saved) viewModel.processImage(cameraPhotoUri())
         }
 
     override fun onCreateView(
@@ -48,31 +51,31 @@ class ScanFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         binding.btnGallery.setOnClickListener {
-            pickImageLauncher.launch("image/*")
+            launchOrExplain(R.string.error_no_gallery) { pickImageLauncher.launch("image/*") }
         }
 
         binding.btnCamera.setOnClickListener {
-            takePictureLauncher.launch(null)
+            launchOrExplain(R.string.error_no_camera) { takePictureLauncher.launch(cameraPhotoUri()) }
         }
 
         observeViewModel()
     }
 
-    private fun loadBitmapFromUri(uri: Uri) {
-        val bitmap = if (android.os.Build.VERSION.SDK_INT >= 28) {
-            val source = android.graphics.ImageDecoder.createSource(requireContext().contentResolver, uri)
-            android.graphics.ImageDecoder.decodeBitmap(source)
-        } else {
-            @Suppress("DEPRECATION")
-            MediaStore.Images.Media.getBitmap(requireContext().contentResolver, uri)
-        }
-        onImageReady(bitmap.copy(Bitmap.Config.ARGB_8888, false))
+    private fun cameraPhotoUri(): Uri {
+        val context = requireContext()
+        val directory = File(context.cacheDir, "camera").apply { mkdirs() }
+        return FileProvider.getUriForFile(
+            context, "${context.packageName}.fileprovider", File(directory, "scan.jpg")
+        )
     }
 
-    private fun onImageReady(bitmap: Bitmap) {
-        binding.imgPreview.setImageBitmap(bitmap)
-        binding.layoutPlaceholder.visibility = View.GONE
-        viewModel.processImage(bitmap)
+    /** Some devices (tablets, Chromebooks) have no camera or gallery app. */
+    private fun launchOrExplain(messageResId: Int, launch: () -> Unit) {
+        try {
+            launch()
+        } catch (e: ActivityNotFoundException) {
+            Toast.makeText(requireContext(), messageResId, Toast.LENGTH_LONG).show()
+        }
     }
 
     private fun observeViewModel() {
@@ -82,26 +85,22 @@ class ScanFragment : Fragment() {
             binding.btnGallery.isEnabled = !isBusy
         }
 
-        viewModel.errorMessage.observe(viewLifecycleOwner) { err ->
-            err?.let {
+        viewModel.preview.observe(viewLifecycleOwner) { bitmap ->
+            binding.imgPreview.setImageBitmap(bitmap)
+            binding.layoutPlaceholder.visibility = if (bitmap == null) View.VISIBLE else View.GONE
+        }
+
+        viewModel.errorMessage.observe(viewLifecycleOwner) { messageResId ->
+            messageResId?.let {
                 Toast.makeText(requireContext(), it, Toast.LENGTH_LONG).show()
+                viewModel.clearError()
             }
         }
 
         viewModel.scanResultState.observe(viewLifecycleOwner) { state ->
-            state?.let {
-                val bottomSheet = ScanResultBottomSheet.newInstance(
-                    bitmap = it.bitmap,
-                    label = it.result.label,
-                    confidence = it.result.confidence,
-                    probabilities = it.result.allProbabilities
-                )
-                bottomSheet.onScanAgainClickListener = {
-                    viewModel.resetResult()
-                    binding.imgPreview.setImageDrawable(null)
-                    binding.layoutPlaceholder.visibility = View.VISIBLE
-                }
-                bottomSheet.show(childFragmentManager, "ScanResultBottomSheet")
+            // After a rotation the sheet is restored by the system; do not stack a second one
+            if (state != null && childFragmentManager.findFragmentByTag(RESULT_SHEET_TAG) == null) {
+                ScanResultBottomSheet().show(childFragmentManager, RESULT_SHEET_TAG)
             }
         }
     }
@@ -109,5 +108,9 @@ class ScanFragment : Fragment() {
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null
+    }
+
+    private companion object {
+        const val RESULT_SHEET_TAG = "ScanResultBottomSheet"
     }
 }

@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_tagline">تعلّم التعرّف على النفايات وفرزها</string>
+    <string name="title_home">الرئيسية</string>
+    <string name="title_learn">تعلّم</string>
+    <string name="title_scan">مسح</string>
+    <string name="title_quiz">اختبار</string>
+    <string name="title_profile">حسابي</string>
+    <string name="title_onboarding">قبل أن تبدأ</string>
+    <string name="title_quiz_play">ابدأ الاختبار</string>
+    <string name="action_next">التالي</string>
+    <string name="action_skip">تخطٍّ</string>
+    <string name="action_send">إرسال</string>
+    <string name="action_cancel">إلغاء</string>
+    <string name="action_retry">حاول مرة أخرى 🔄</string>
+    <string name="action_start_learning">ابدأ التعلّم 🌿</string>
+    <string name="xp_value">%1$s XP</string>
+    <string name="level_value">المستوى %1$d</string>
+    <string name="login_heading">أهلًا بك في EcoLens!</string>
+    <string name="login_subheading">سجّل الدخول لحفظ تقدّمك على جميع أجهزتك.</string>
+    <string name="login_name_hint">اسمك</string>
+    <string name="name_helper">يظهر في لوحة المتصدرين. يمكنك استخدام لقب.</string>
+    <string name="email_hint">البريد الإلكتروني</string>
+    <string name="btn_login">تسجيل الدخول</string>
+    <string name="btn_google">المتابعة باستخدام Google</string>
+    <string name="login_or">أو</string>
+    <string name="forgot_password">هل نسيت كلمة المرور؟</string>
+    <string name="password_reset_sent">إذا كان لهذا البريد حساب، فسيصلك رابط لتغيير كلمة المرور. تحقق أيضًا من مجلد الرسائل غير المرغوب فيها.</string>
+    <string name="error_email_invalid">أدخل بريدًا إلكترونيًا صحيحًا.</string>
+    <string name="error_email_for_reset">أدخل بريدك الإلكتروني أعلاه أولًا، ثم اضغط على «هل نسيت كلمة المرور؟» مرة أخرى.</string>
+    <string name="error_password_empty">أدخل كلمة المرور.</string>
+    <string name="error_password_short">استخدم كلمة مرور من 8 أحرف على الأقل.</string>
+    <string name="error_wrong_credentials">البريد الإلكتروني أو كلمة المرور غير صحيحة.</string>
+    <string name="error_email_in_use">يوجد حساب بهذا البريد بالفعل. سجّل الدخول بدلًا من ذلك.</string>
+    <string name="error_too_many_requests">محاولات كثيرة جدًا. انتظر قليلًا ثم حاول مرة أخرى.</string>
+    <string name="error_google_unavailable">تسجيل الدخول عبر Google غير متاح على هذا الهاتف. استخدم بريدك الإلكتروني.</string>
+    <string name="welcome_user">أهلًا بك يا %1$s! 🌿</string>
+    <string name="account_created">تم إنشاء الحساب! أهلًا بك يا %1$s!</string>
+    <string name="password_hint">كلمة المرور</string>
+    <string name="btn_register">إنشاء حساب</string>
+    <string name="no_account">ليس لديك حساب؟ سجّل هنا</string>
+    <string name="have_account">لديك حساب بالفعل؟ سجّل الدخول هنا</string>
+    <string name="register_title">إنشاء حساب جديد</string>
+    <string name="error_name_empty">يرجى إدخال اسمك.</string>
+    <string name="error_no_internet">لا يوجد اتصال بالإنترنت. تحقق منه وحاول مرة أخرى.</string>
+    <string name="error_login_failed">تعذّر تسجيل الدخول. حاول مرة أخرى.</string>
+    <string name="onboarding_title">قبل أن تبدأ 🌿</string>
+    <string name="onboarding_subtitle">ساعدنا على التعرّف عليك بالإجابة عن بعض الأسئلة القصيرة.</string>
+    <string name="onboarding_step">السؤال %1$d من %2$d</string>
+    <string name="onboarding_bonus">نقاط إضافية من الاستبيان: %1$d 🎉</string>
+    <string name="home_greeting">مرحبًا يا بطل البيئة! 👋</string>
+    <string name="home_banner_title">افرز نفاياتك،\nواحمِ كوكبنا! 🌍</string>
+    <string name="home_banner_subtitle">وجّه الكاميرا نحو النفايات ودع الذكاء الاصطناعي يتعرّف عليها!</string>
+    <string name="home_features">الميزات الرئيسية ✨</string>
+    <string name="home_learn_sub">معلومات بيئية</string>
+    <string name="home_scan">مسح ذكي</string>
+    <string name="home_scan_sub">كشف سريع</string>
+    <string name="home_quiz">اختبار ممتع</string>
+    <string name="home_quiz_sub">اكسب XP!</string>
+    <string name="home_tip_title">هل تعلم؟ 🌿💡</string>
+    <string name="tutorial_step">الخطوة %1$d من %2$d</string>
+    <string name="tutorial_finish">هيا بنا! 🌿</string>
+    <string name="tutorial_points">هذه نقاط XP الخاصة بك! كلما تعلّمت ولعبت أكثر ارتفعت نتيجتك. 🌟</string>
+    <string name="tutorial_learn">تعلّم: اكتشف أنواع النفايات وكيفية التعامل مع كل منها بالشكل الصحيح. 📚</string>
+    <string name="tutorial_scan">مسح ذكي: وجّه الكاميرا نحو النفايات ليتعرّف عليها الذكاء الاصطناعي فورًا! 🔍</string>
+    <string name="tutorial_quiz">اختبار ممتع: اختبر معلوماتك عن النفايات والبيئة واجمع نقاط XP! 🎮</string>
+    <string name="tutorial_banner">اضغط على هذه البطاقة في أي وقت لتبدأ التعلّم مع EcoLens. 🌿</string>
+    <string name="category_organic">نفايات عضوية</string>
+    <string name="category_inorganic">نفايات غير عضوية</string>
+    <string name="category_hazardous">نفايات خطرة</string>
+    <string name="category_organic_short">عضوية</string>
+    <string name="category_inorganic_short">غير عضوية</string>
+    <string name="category_hazardous_short">خطرة</string>
+    <string name="disposal_tip_organic">ضعها في حاوية النفايات العضوية. يمكن تحويلها إلى سماد للنباتات. تختلف ألوان الحاويات من بلد إلى آخر، لذا تحقق من الملصق.</string>
+    <string name="disposal_tip_inorganic">اشطفها وضعها في حاوية إعادة التدوير إذا كانت مقبولة في منطقتك. تختلف ألوان الحاويات من بلد إلى آخر، لذا تحقق من الملصق.</string>
+    <string name="disposal_tip_hazardous">افصلها عن جميع النفايات الأخرى! وسلّمها إلى أقرب نقطة لجمع النفايات الخطرة أو الإلكترونية.</string>
+    <string name="scan_title">المسح الذكي للنفايات 📸</string>
+    <string name="scan_instruction">وجّه الكاميرا نحو النفايات أو اختر صورة من المعرض لمعرفة نوعها!</string>
+    <string name="scan_no_photo">لم يتم اختيار صورة بعد</string>
+    <string name="scan_no_photo_hint">اضغط على أحد الزرّين أدناه للبدء</string>
+    <string name="scan_preview_description">معاينة صورة النفايات</string>
+    <string name="btn_take_photo">التقاط صورة</string>
+    <string name="btn_choose_gallery">اختيار من المعرض</string>
+    <string name="ai_warning">قد يخطئ الذكاء الاصطناعي أحيانًا. اقرأ المواد التعليمية لتفهم الفروق بنفسك.</string>
+    <string name="scan_result_title">نتيجة الكشف الذكي</string>
+    <string name="confidence_value">ثقة الذكاء الاصطناعي: %1$s</string>
+    <string name="label_value">%1$s: %2$s</string>
+    <string name="probabilities_detail">جميع الفئات: %1$s</string>
+    <string name="sorting_guide">كيف تتخلص منها 💡</string>
+    <string name="btn_scan_again">مسح مرة أخرى</string>
+    <string name="error_process_image">تعذّرت معالجة هذه الصورة. جرّب صورة أخرى.</string>
+    <string name="error_no_camera">لم يتم العثور على تطبيق كاميرا على هذا الجهاز.</string>
+    <string name="error_no_gallery">لم يتم العثور على تطبيق معرض صور على هذا الجهاز.</string>
+    <string name="feedback_prompt">هل النتيجة خاطئة؟ أخبرنا</string>
+    <string name="feedback_title">الإبلاغ عن نتيجة خاطئة</string>
+    <string name="feedback_choose_category">اختر الفئة الصحيحة:</string>
+    <string name="feedback_note_hint">ملاحظات إضافية (اختياري)</string>
+    <string name="feedback_thanks">شكرًا على ملاحظاتك! 🙏</string>
+    <string name="learn_title">مركز التعلّم</string>
+    <string name="learn_subtitle">دليل كامل لفرز النفايات.</string>
+    <string name="encyclopedia_title">موسوعة النفايات</string>
+    <string name="read_more">اقرأ المزيد ▾</string>
+    <string name="read_less">إغلاق ▴</string>
+    <string name="quiz_title">اختبارات وتحديات 🏆</string>
+    <string name="quiz_subtitle">اختبر معلوماتك واجمع نقاط XP وكن بطلًا للبيئة!</string>
+    <string name="quiz_levels">مستويات الاختبار</string>
+    <string name="leaderboard_title">أفضل اللاعبين 🌟</string>
+    <string name="reached_level">وصل إلى المستوى %1$d</string>
+    <string name="level_locked">أكمل المستوى السابق لفتح هذا المستوى.</string>
+    <string name="stars_description">%1$d من %2$d صحيحة</string>
+    <string name="question_progress">السؤال %1$d من %2$d</string>
+    <string name="action_check_answer">تحقق من الإجابة</string>
+    <string name="action_next_question">السؤال التالي</string>
+    <string name="action_see_result">عرض النتيجة</string>
+    <string name="answer_correct">إجابة صحيحة! 🎉 (+%1$d XP)</string>
+    <string name="answer_wrong">ليست الإجابة الصحيحة 😅</string>
+    <string name="quiz_finished">اكتمل الاختبار!</string>
+    <string name="final_score">النتيجة النهائية: %1$d من 100</string>
+    <string name="quiz_result_message">الإجابات الصحيحة: %1$d من %2$d • أحسنت، لقد أكملت هذا المستوى! 🎉</string>
+    <string name="back_to_levels">العودة إلى المستويات</string>
+    <string name="error_quiz_load">عذرًا! تعذّر تحميل الاختبار. تحقق من الإنترنت وحاول مرة أخرى! 😊</string>
+    <string name="error_question_load">تعذّر تحميل الأسئلة. تحقق من الإنترنت وحاول مرة أخرى! 🌐</string>
+    <string name="profile_waste_types">أنواع النفايات التي فحصتها</string>
+    <string name="profile_history">عمليات المسح الأخيرة</string>
+    <string name="profile_history_empty">لا توجد عمليات مسح بعد.</string>
+    <string name="category_stat">%1$s: %2$s (%3$s)</string>
+    <string name="language">اللغة</string>
+    <string name="language_system">لغة الهاتف</string>
+    <string name="logout">تسجيل الخروج</string>
+    <string name="enc_label_3r">المبادئ الثلاثة (3R)</string>
+    <string name="enc_organic_title">النفايات العضوية</string>
+    <string name="enc_organic_desc">بقايا النباتات والطعام التي تتحلل طبيعيًا.</string>
+    <string name="enc_organic_content">تأتي النفايات العضوية من الكائنات الحية، مثل بقايا الطعام والخضروات والفواكه والأوراق الجافة. وتحللها الكائنات الدقيقة في التربة بشكل طبيعي.\n\n🌱 ماذا تفعل بها:\n1. ضعها في حاوية النفايات العضوية.\n2. حوّلها إلى سماد للنباتات.\n3. استخدم صندوق تسميد بسيطًا في المنزل أو المدرسة.</string>
+    <string name="enc_inorganic_title">النفايات غير العضوية</string>
+    <string name="enc_inorganic_desc">نفايات من صنع الإنسان (بلاستيك وعلب وزجاج) يصعب تحللها.</string>
+    <string name="enc_inorganic_content">تأتي النفايات غير العضوية من المنتجات المصنّعة، مثل زجاجات البلاستيك وعلب المشروبات وعبوات البوليسترين والمصاصات. وهي لا تتعفن، أو تحتاج إلى مئات السنين لتتحلل.\n\n♻️ ماذا تفعل بها:\n1. اجمعها في حاوية إعادة التدوير.\n2. اشطف بقايا الطعام والشراب قبل تخزين العبوات.\n3. اصنع منها أعمالًا يدوية (إعادة الاستخدام) أو خذها إلى مركز إعادة التدوير.</string>
+    <string name="enc_hazardous_title">النفايات الخطرة</string>
+    <string name="enc_hazardous_desc">بطاريات ومصابيح وأدوية منتهية الصلاحية قد تضر بصحتك.</string>
+    <string name="enc_hazardous_content">تحتوي النفايات الخطرة على مواد ضارة مثل الزئبق والرصاص والأحماض. وإذا رُميت بإهمال فقد تلوّث التربة ومياه الشرب.\n\n⚠️ ماذا تفعل بها:\n1. احفظها في وعاء منفصل وعليه علامة واضحة.\n2. لا تحرقها ولا ترمِها في النهر أبدًا!\n3. سلّمها إلى أقرب نقطة لجمع النفايات الخطرة أو الإلكترونية.</string>
+    <string name="enc_reduce_title">المبدأ الأول: التقليل (Reduce)</string>
+    <string name="enc_reduce_desc">الخطوة الأولى: تجنّب إنتاج النفايات في حياتك اليومية.</string>
+    <string name="enc_reduce_content">التقليل يعني استخدام عدد أقل من الأشياء التي قد تصبح نفايات. وهو أفضل خطوة وأكثرها فعالية، لأن النفايات لا تنشأ من الأساس.\n\n📉 طرق للتقليل:\n1. أحضر كيسًا قماشيًا عند التسوق.\n2. احمل زجاجة ماء وعلبة طعام قابلتين لإعادة الاستخدام.\n3. ارفض المصاصات البلاستيكية والأكياس أحادية الاستخدام.\n4. اشترِ ما تحتاجه فقط حتى لا يتبقى شيء.</string>
+    <string name="enc_reuse_title">المبدأ الثاني: إعادة الاستخدام (Reuse)</string>
+    <string name="enc_reuse_desc">استخدم الأشياء الصالحة مرة أخرى دون معالجتها.</string>
+    <string name="enc_reuse_content">إعادة الاستخدام تعني استعمال الأشياء القديمة مرة أخرى دون تغيير شكلها أو معالجتها في مصنع. فتكرار استخدامها يطيل عمرها.\n\n🔄 طرق لإعادة الاستخدام:\n1. حوّل الزجاجات أو الأوعية القديمة إلى أصص للنباتات.\n2. احفظ التوابل في برطمانات المربى الفارغة.\n3. تبرّع بالملابس والكتب التي ما زالت بحالة جيدة.\n4. استخدم صناديق الكرتون القديمة للتخزين في المنزل.</string>
+    <string name="enc_recycle_title">المبدأ الثالث: إعادة التدوير (Recycle)</string>
+    <string name="enc_recycle_desc">تحويل النفايات إلى منتجات جديدة ومفيدة.</string>
+    <string name="enc_recycle_content">إعادة التدوير تعني معالجة النفايات لتصبح منتجات جديدة ومفيدة. وتشمل عادةً الفرز والتنظيف والتقطيع وإعادة التشكيل.\n\n♻️ طرق لإعادة التدوير:\n1. حوّل بقايا الطعام والأوراق الجافة إلى سماد (تدوير عضوي).\n2. خذ زجاجات البلاستيك إلى مركز إعادة التدوير لصهرها وتحويلها إلى حبيبات.\n3. حوّل الورق المستعمل إلى ورق معاد تدويره أو أعمال يدوية.\n4. تُصهر علب الألومنيوم لصنع عبوات جديدة.</string>
+
+    <string-array name="daily_tips">
+        <item>💡 يمكن إعادة تدوير زجاجات البلاستيك القديمة إلى ألياف لصنع ملابس وحقائب جديدة!</item>
+        <item>🌱 يمكن أن تصبح قشور الموز وبقايا الخضروات سمادًا يغذي تربة حديقتك.</item>
+        <item>⚠️ لا ترمِ البطاريات المستعملة في سلة عادية أبدًا، فهي تحتوي على مواد سامة!</item>
+        <item>♻️ اشطف زجاجات البلاستيك والعلب دائمًا قبل إعادة تدويرها حتى لا تصدر رائحة.</item>
+        <item>🎒 استخدم كيسًا قماشيًا عند التسوق لتقليل النفايات البلاستيكية.</item>
+    </string-array>
+
+    <string-array name="onboarding_questions">
+        <item>هل تعرف الفرق بين النفايات العضوية وغير العضوية؟</item>
+        <item>هل تفرز النفايات في المنزل؟</item>
+        <item>كم مرة تعيد التدوير؟</item>
+        <item>هل تعرف كيف تتعامل مع النفايات الخطرة؟</item>
+        <item>لماذا تريد استخدام EcoLens؟</item>
+    </string-array>
+
+    <string-array name="onboarding_options_1">
+        <item>✅  نعم أعرف</item>
+        <item>🤔  لست متأكدًا</item>
+        <item>❌  ليس بعد</item>
+    </string-array>
+
+    <string-array name="onboarding_options_2">
+        <item>✅  دائمًا</item>
+        <item>🔄  أحيانًا</item>
+        <item>❌  أبدًا</item>
+    </string-array>
+
+    <string-array name="onboarding_options_3">
+        <item>✅  كثيرًا</item>
+        <item>🔄  نادرًا</item>
+        <item>❌  أبدًا</item>
+    </string-array>
+
+    <string-array name="onboarding_options_4">
+        <item>✅  نعم أعرف</item>
+        <item>🤔  سمعت عنها</item>
+        <item>❌  ليس بعد</item>
+    </string-array>
+
+    <string-array name="onboarding_options_5">
+        <item>📚  التعلّم عن البيئة</item>
+        <item>🔍  التعرّف على النفايات</item>
+        <item>🎮  لعب الاختبارات</item>
+    </string-array>
+</resources>

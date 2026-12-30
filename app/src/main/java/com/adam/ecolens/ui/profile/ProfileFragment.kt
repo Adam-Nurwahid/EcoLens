@@ -4,15 +4,23 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.appcompat.app.AppCompatDelegate
+import androidx.core.os.LocaleListCompat
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.adam.ecolens.R
+import com.adam.ecolens.data.model.CategoryStat
 import com.adam.ecolens.data.model.WasteCategory
 import com.adam.ecolens.databinding.FragmentProfileBinding
 import com.adam.ecolens.ui.ViewModelFactory
 import com.adam.ecolens.ui.profile.adapter.ScanHistoryAdapter
+import com.adam.ecolens.util.formatNumber
+import com.adam.ecolens.util.formatPercent
+import com.adam.ecolens.util.navigateSafely
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import java.util.Locale
 
 /**
  * Profile screen — displays user info, scan history, and category breakdown.
@@ -42,6 +50,7 @@ class ProfileFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         setupRecyclerView()
+        setupLanguage()
         setupLogout()
         observeViewModel()
     }
@@ -64,27 +73,44 @@ class ProfileFragment : Fragment() {
         }
     }
 
+    private fun setupLanguage() {
+        binding.btnLanguage.setOnClickListener {
+            val names = arrayOf(getString(R.string.language_system)) + LANGUAGES.map { it.second }
+            val current = AppCompatDelegate.getApplicationLocales().get(0)?.language
+            // Compare Locale objects' codes: Android may report Indonesian as "in" or "id"
+            val checked = 1 + LANGUAGES.indexOfFirst { Locale.forLanguageTag(it.first).language == current }
+
+            MaterialAlertDialogBuilder(requireContext())
+                .setTitle(R.string.language)
+                .setSingleChoiceItems(names, checked) { dialog, which ->
+                    dialog.dismiss()
+                    val locales = if (which == 0) {
+                        LocaleListCompat.getEmptyLocaleList()
+                    } else {
+                        LocaleListCompat.forLanguageTags(LANGUAGES[which - 1].first)
+                    }
+                    AppCompatDelegate.setApplicationLocales(locales)
+                }
+                .setNegativeButton(R.string.action_cancel, null)
+                .show()
+        }
+    }
+
     private fun setupLogout() {
         binding.btnLogout.setOnClickListener {
             viewModel.logout()
-            findNavController().navigate(R.id.action_profile_to_login)
+            findNavController().navigateSafely(R.id.action_profile_to_login)
         }
     }
 
     private fun observeViewModel() {
-        // Show/hide loading indicator
-        viewModel.isLoading.observe(viewLifecycleOwner) { isLoading ->
-            // Optional: add a ProgressBar to the profile layout and show it here
-            // binding.progressBar.visibility = if (isLoading) View.VISIBLE else View.GONE
-        }
-
         // Observe Firestore user profile (LiveData — replaces Room Flow)
         viewModel.userProfile.observe(viewLifecycleOwner) { profile ->
             profile?.let {
                 binding.tvProfileName.text = it.name
                 binding.tvProfileUsername.text = "@${it.name.lowercase().replace(" ", "_")}"
-                binding.tvProfilePoints.text = "${it.totalPoints} XP"
-                binding.tvProfileLevel.text = "Level ${it.unlockedLevel}"
+                binding.tvProfilePoints.text = getString(R.string.xp_value, requireContext().formatNumber(it.totalPoints))
+                binding.tvProfileLevel.text = getString(R.string.level_value, it.unlockedLevel)
             }
         }
 
@@ -96,7 +122,7 @@ class ProfileFragment : Fragment() {
             } else {
                 binding.tvEmptyHistory.visibility = View.GONE
                 binding.rvScanHistory.visibility = View.VISIBLE
-                scanHistoryAdapter.submitList(history)
+                scanHistoryAdapter.submitList(history.take(MAX_HISTORY_ITEMS))
             }
         }
 
@@ -105,18 +131,42 @@ class ProfileFragment : Fragment() {
             binding.chartDonut.setCategoryStats(stats)
 
             val map = stats.associateBy { it.category }
-            val org = map[WasteCategory.ORGANIK]
-            val anorg = map[WasteCategory.ANORGANIK]
-            val b3 = map[WasteCategory.B3]
+            // The same numbers are readable as text next to the chart
+            val organic = statText(WasteCategory.ORGANIK, map[WasteCategory.ORGANIK])
+            val inorganic = statText(WasteCategory.ANORGANIK, map[WasteCategory.ANORGANIK])
+            val hazardous = statText(WasteCategory.B3, map[WasteCategory.B3])
 
-            binding.tvOrganikStat.text = "Organik: ${org?.count ?: 0} (%.0f%%)".format(org?.percentage ?: 0f)
-            binding.tvAnorganikStat.text = "Anorganik: ${anorg?.count ?: 0} (%.0f%%)".format(anorg?.percentage ?: 0f)
-            binding.tvB3Stat.text = "B3: ${b3?.count ?: 0} (%.0f%%)".format(b3?.percentage ?: 0f)
+            binding.tvOrganikStat.text = organic
+            binding.tvAnorganikStat.text = inorganic
+            binding.tvB3Stat.text = hazardous
         }
     }
+
+    private fun statText(category: WasteCategory, stat: CategoryStat?): String = getString(
+        R.string.category_stat,
+        getString(category.shortNameResId),
+        requireContext().formatNumber((stat?.count ?: 0).toLong()),
+        requireContext().formatPercent(stat?.percentage ?: 0f, 0)
+    )
 
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null
+    }
+
+    private companion object {
+        /** The history list is not recycled inside the scroll view, so keep it short. */
+        const val MAX_HISTORY_ITEMS = 20
+
+        /**
+         * Language tag to its own name (never translated, so everyone can find theirs).
+         * Keep in sync with res/xml/locales_config.xml.
+         */
+        val LANGUAGES = listOf(
+            "en" to "English",
+            "id" to "Bahasa Indonesia",
+            "es" to "Español",
+            "ar" to "العربية"
+        )
     }
 }

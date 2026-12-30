@@ -1,42 +1,48 @@
 package com.adam.ecolens.data.model
 
+import androidx.annotation.ColorRes
+import androidx.annotation.StringRes
 import com.adam.ecolens.R
 
+/**
+ * [id] is the stable label used by the ML model and stored in Firestore — never translate it.
+ * Everything shown to the user comes from string resources.
+ */
 enum class WasteCategory(
     val id: String,
-    val displayName: String,
-    val colorResId: Int,
-    val lightBgResId: Int,
-    val description: String,
-    val disposalTip: String,
-    val examples: List<String>
+    @StringRes val nameResId: Int,
+    @StringRes val shortNameResId: Int,
+    @StringRes val disposalTipResId: Int,
+    @ColorRes val colorResId: Int,
+    @ColorRes val lightBgResId: Int,
+    val emoji: String
 ) {
     ORGANIK(
         id = "organik",
-        displayName = "Sampah Organik",
+        nameResId = R.string.category_organic,
+        shortNameResId = R.string.category_organic_short,
+        disposalTipResId = R.string.disposal_tip_organic,
         colorResId = R.color.category_organik,
         lightBgResId = R.color.category_organik_light,
-        description = "Sampah sisa makhluk hidup yang dapat membusuk dan terurai secara alami oleh tanah.",
-        disposalTip = "Pisahkan ke tempat sampah HIJAU! Bisa diolah menjadi pupuk kompos untuk tanaman.",
-        examples = listOf("Sisa makanan & sayur", "Daun & ranting kering", "Kulit buah-buahan", "Cangkang telur")
+        emoji = "🌱"
     ),
     ANORGANIK(
         id = "anorganik",
-        displayName = "Sampah Anorganik",
+        nameResId = R.string.category_inorganic,
+        shortNameResId = R.string.category_inorganic_short,
+        disposalTipResId = R.string.disposal_tip_inorganic,
         colorResId = R.color.category_anorganik,
         lightBgResId = R.color.category_anorganik_light,
-        description = "Sampah non-hayati dari bahan buatan manusia yang membutuhkan waktu sangat lama untuk terurai.",
-        disposalTip = "Pisahkan ke tempat sampah KUNING/BIRU! Bersihkan lalu kumpulkan untuk didaur ulang (recycle).",
-        examples = listOf("Botol & kemasan plastik", "Kaleng minuman metal", "Kardus & kertas bekas", "Kaca & sedotan")
+        emoji = "🍾"
     ),
     B3(
         id = "b3",
-        displayName = "Sampah B3 (Berbahaya & Beracun)",
+        nameResId = R.string.category_hazardous,
+        shortNameResId = R.string.category_hazardous_short,
+        disposalTipResId = R.string.disposal_tip_hazardous,
         colorResId = R.color.category_b3,
         lightBgResId = R.color.category_b3_light,
-        description = "Sampah yang mengandung bahan kimia beracun, berbahaya bagi manusia dan lingkungan jika dibuang sembarangan.",
-        disposalTip = "Pisahkan ke tempat sampah MERAH! Jangan dicampur dengan sampah lain dan serahkan ke drop-point e-waste.",
-        examples = listOf("Baterai bekas", "Lampu neon pecah", "Kabel & e-waste", "Kemasan obat/pembersih")
+        emoji = "🔋"
     );
 
     companion object {
