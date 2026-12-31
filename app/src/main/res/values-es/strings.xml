@@ -127,6 +127,14 @@
     <string name="language">Idioma</string>
     <string name="language_system">Idioma del teléfono</string>
     <string name="logout">Cerrar sesión</string>
+    <string name="delete_account">Eliminar cuenta</string>
+    <string name="delete_account_title">¿Eliminar tu cuenta?</string>
+    <string name="delete_account_message_password">Tu perfil, puntos, historial de escaneos y resultados de los quiz se eliminarán para siempre. No se puede deshacer. Escribe tu contraseña para continuar.</string>
+    <string name="delete_account_message_google">Tu perfil, puntos, historial de escaneos y resultados de los quiz se eliminarán para siempre. No se puede deshacer. A continuación, elige tu cuenta de Google para confirmar.</string>
+    <string name="delete_account_progress">Eliminando tu cuenta…</string>
+    <string name="account_deleted">Tu cuenta y tus datos se han eliminado.</string>
+    <string name="error_delete_verification">No pudimos verificar que eres tú. Usa la contraseña o la cuenta de Google de esta cuenta.</string>
+    <string name="error_delete_failed">No se pudo eliminar la cuenta. Inténtalo de nuevo.</string>
     <string name="enc_label_3r">Las 3R</string>
     <string name="enc_organic_title">Los residuos orgánicos</string>
     <string name="enc_organic_desc">Restos de plantas y alimentos que se pudren de forma natural.</string>

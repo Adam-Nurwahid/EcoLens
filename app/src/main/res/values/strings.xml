@@ -128,6 +128,14 @@
     <string name="language">Language</string>
     <string name="language_system">Phone language</string>
     <string name="logout">Log out</string>
+    <string name="delete_account">Delete account</string>
+    <string name="delete_account_title">Delete your account?</string>
+    <string name="delete_account_message_password">Your profile, points, scan history and quiz scores will be deleted permanently. This cannot be undone. Enter your password to continue.</string>
+    <string name="delete_account_message_google">Your profile, points, scan history and quiz scores will be deleted permanently. This cannot be undone. Next, choose your Google account to confirm.</string>
+    <string name="delete_account_progress">Deleting your account…</string>
+    <string name="account_deleted">Your account and data have been deleted.</string>
+    <string name="error_delete_verification">Could not confirm it is you. Use the password or Google account you signed up with.</string>
+    <string name="error_delete_failed">Could not delete the account. Please try again.</string>
     <string name="enc_label_3r">The 3Rs</string>
     <string name="enc_organic_title">About organic waste</string>
     <string name="enc_organic_desc">Plant and food leftovers that rot naturally.</string>

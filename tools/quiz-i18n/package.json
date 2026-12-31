@@ -1,0 +1,12 @@
+{
+  "name": "ecolens-quiz-i18n",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "export": "node quiz.js export",
+    "import": "node quiz.js import"
+  },
+  "dependencies": {
+    "firebase-admin": "^13.0.0"
+  }
+}

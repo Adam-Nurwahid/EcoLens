@@ -98,7 +98,7 @@ node scripts/cleanup_orphans.js
 
 ### Option 3 — One-time full wipe (current situation: all accounts deleted)
 
-Because **all** Auth accounts have already been deleted, use the `deleteAllUsersData()` function in [`FirestoreRepository.kt`](../app/src/main/java/com/adam/ecolens/data/repository/FirestoreRepository.kt):
+Because **all** Auth accounts have already been deleted, use the `deleteAllUsersData()` function in [`FirestoreRepository.kt`](../app/src/main/java/com/kilas/ecolens/data/repository/FirestoreRepository.kt):
 
 ```kotlin
 // Call from a debug button in a debug-only Activity or Fragment:

@@ -24,7 +24,7 @@
 # 4. Model data Firestore
 # toObject() membaca field lewat reflection. Tanpa aturan ini R8 mengganti namanya,
 # sehingga profil, skor, dan soal kuis kosong HANYA di build release.
--keep class com.adam.ecolens.data.model.** { *; }
+-keep class com.kilas.ecolens.data.model.** { *; }
 
 # 5. Login Google (Credential Manager memuat kelas ini lewat reflection)
 -if class androidx.credentials.CredentialManager

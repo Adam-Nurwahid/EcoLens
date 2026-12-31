@@ -127,6 +127,14 @@
     <string name="language">Bahasa</string>
     <string name="language_system">Bahasa HP</string>
     <string name="logout">Keluar Akun</string>
+    <string name="delete_account">Hapus Akun</string>
+    <string name="delete_account_title">Hapus akunmu?</string>
+    <string name="delete_account_message_password">Profil, poin, riwayat pindai, dan skor kuismu akan dihapus permanen dan tidak bisa dikembalikan. Masukkan kata sandi untuk melanjutkan.</string>
+    <string name="delete_account_message_google">Profil, poin, riwayat pindai, dan skor kuismu akan dihapus permanen dan tidak bisa dikembalikan. Setelah ini, pilih akun Google-mu untuk konfirmasi.</string>
+    <string name="delete_account_progress">Menghapus akun…</string>
+    <string name="account_deleted">Akun dan datamu sudah dihapus.</string>
+    <string name="error_delete_verification">Verifikasi gagal. Gunakan kata sandi atau akun Google yang kamu pakai untuk akun ini.</string>
+    <string name="error_delete_failed">Akun gagal dihapus. Silakan coba lagi.</string>
     <string name="enc_label_3r">Konsep 3R</string>
     <string name="enc_organic_title">Mengenal Sampah Organik</string>
     <string name="enc_organic_desc">Sampah sisa tumbuhan &amp; makanan yang bisa membusuk alami.</string>

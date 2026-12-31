@@ -14,3 +14,19 @@ Field lama tidak perlu diubah.
   itu langsung berlaku untuk semua pengguna di luar Indonesia.
 - `options_en` harus berupa array dengan **jumlah dan urutan yang sama** dengan `options`, karena
   `correctAnswerIndex` dipakai bersama. Kalau jumlahnya berbeda, terjemahannya diabaikan.
+
+## Mengisi terjemahan sekaligus
+
+Skrip di `tools/quiz-i18n` mengambil semua soal ke `quiz.json` dan mengunggah terjemahannya.
+Yang ditulis hanya field berakhiran bahasa; soal Indonesia dan kunci jawaban tidak diubah.
+
+1. Firebase Console → Project settings → Service accounts → **Generate new private key**.
+   Simpan **di luar** folder project. File ini memberi akses penuh ke database: jangan di-commit atau dibagikan.
+2. Di `tools/quiz-i18n`, jalankan:
+   ```bash
+   npm install
+   export GOOGLE_APPLICATION_CREDENTIALS="$HOME/path/ke/key.json"
+   npm run export
+   ```
+3. Isi bagian `en`, `es`, dan `ar` di `quiz.json`. Yang dibiarkan kosong akan dilewati.
+4. `npm run import`

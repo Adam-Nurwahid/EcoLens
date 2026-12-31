@@ -133,7 +133,7 @@ EcoLens/
 │   │   ├── main/
 │   │   │   ├── assets/
 │   │   │   │   └── waste_classifier.tflite      # Quantized TFLite ML model
-│   │   │   ├── java/com/adam/ecolens/
+│   │   │   ├── java/com/kilas/ecolens/
 │   │   │   │   ├── MainActivity.kt               # Main Host Activity & Navigation Container
 │   │   │   │   ├── Tfliteclassifier.kt           # LiteRT Classifier Wrapper
 │   │   │   │   ├── data/

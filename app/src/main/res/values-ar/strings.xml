@@ -127,6 +127,14 @@
     <string name="language">اللغة</string>
     <string name="language_system">لغة الهاتف</string>
     <string name="logout">تسجيل الخروج</string>
+    <string name="delete_account">حذف الحساب</string>
+    <string name="delete_account_title">هل تريد حذف حسابك؟</string>
+    <string name="delete_account_message_password">سيُحذف ملفك الشخصي ونقاطك وسجل المسح ونتائج الاختبارات نهائيًا، ولا يمكن التراجع عن ذلك. أدخل كلمة المرور للمتابعة.</string>
+    <string name="delete_account_message_google">سيُحذف ملفك الشخصي ونقاطك وسجل المسح ونتائج الاختبارات نهائيًا، ولا يمكن التراجع عن ذلك. اختر بعد ذلك حسابك على Google للتأكيد.</string>
+    <string name="delete_account_progress">جارٍ حذف حسابك…</string>
+    <string name="account_deleted">تم حذف حسابك وبياناتك.</string>
+    <string name="error_delete_verification">تعذّر التحقق من هويتك. استخدم كلمة المرور أو حساب Google المرتبط بهذا الحساب.</string>
+    <string name="error_delete_failed">تعذّر حذف الحساب. حاول مرة أخرى.</string>
     <string name="enc_label_3r">المبادئ الثلاثة (3R)</string>
     <string name="enc_organic_title">النفايات العضوية</string>
     <string name="enc_organic_desc">بقايا النباتات والطعام التي تتحلل طبيعيًا.</string>

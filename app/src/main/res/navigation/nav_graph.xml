@@ -8,7 +8,7 @@
     <!-- Auth Destinations -->
     <fragment
         android:id="@+id/loginFragment"
-        android:name="com.adam.ecolens.ui.auth.LoginFragment"
+        android:name="com.kilas.ecolens.ui.auth.LoginFragment"
         android:label="@string/login_heading"
         tools:layout="@layout/fragment_login">
         <action
@@ -28,7 +28,7 @@
 
     <fragment
         android:id="@+id/registerFragment"
-        android:name="com.adam.ecolens.ui.auth.RegisterFragment"
+        android:name="com.kilas.ecolens.ui.auth.RegisterFragment"
         android:label="@string/register_title"
         tools:layout="@layout/fragment_register">
         <action
@@ -46,25 +46,25 @@
     <!-- Main Navigation Tabs -->
     <fragment
         android:id="@+id/navigation_home"
-        android:name="com.adam.ecolens.ui.home.HomeFragment"
+        android:name="com.kilas.ecolens.ui.home.HomeFragment"
         android:label="@string/title_home"
         tools:layout="@layout/fragment_home" />
 
     <fragment
         android:id="@+id/navigation_learn"
-        android:name="com.adam.ecolens.ui.learn.LearnFragment"
+        android:name="com.kilas.ecolens.ui.learn.LearnFragment"
         android:label="@string/title_learn"
         tools:layout="@layout/fragment_learn" />
 
     <fragment
         android:id="@+id/navigation_scan"
-        android:name="com.adam.ecolens.ui.scan.ScanFragment"
+        android:name="com.kilas.ecolens.ui.scan.ScanFragment"
         android:label="@string/title_scan"
         tools:layout="@layout/fragment_scan" />
 
     <fragment
         android:id="@+id/navigation_quiz"
-        android:name="com.adam.ecolens.ui.quiz.QuizFragment"
+        android:name="com.kilas.ecolens.ui.quiz.QuizFragment"
         android:label="@string/title_quiz"
         tools:layout="@layout/fragment_quiz">
         <action
@@ -77,13 +77,13 @@
 
     <fragment
         android:id="@+id/quizPlayFragment"
-        android:name="com.adam.ecolens.ui.quiz.QuizPlayFragment"
+        android:name="com.kilas.ecolens.ui.quiz.QuizPlayFragment"
         android:label="@string/title_quiz_play"
         tools:layout="@layout/fragment_quiz_play" />
 
     <fragment
         android:id="@+id/navigation_profile"
-        android:name="com.adam.ecolens.ui.profile.ProfileFragment"
+        android:name="com.kilas.ecolens.ui.profile.ProfileFragment"
         android:label="@string/title_profile"
         tools:layout="@layout/fragment_profile">
         <action
@@ -96,7 +96,7 @@
     <!-- Onboarding — shown only on first login -->
     <fragment
         android:id="@+id/onboardingFragment"
-        android:name="com.adam.ecolens.ui.onboarding.OnboardingFragment"
+        android:name="com.kilas.ecolens.ui.onboarding.OnboardingFragment"
         android:label="@string/title_onboarding"
         tools:layout="@layout/fragment_onboarding">
         <action

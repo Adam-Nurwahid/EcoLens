@@ -125,7 +125,7 @@
                 android:padding="20dp"
                 android:gravity="center_vertical">
 
-                <com.adam.ecolens.ui.profile.customview.DonutChartView
+                <com.kilas.ecolens.ui.profile.customview.DonutChartView
                     android:id="@+id/chartDonut"
                     android:layout_width="@dimen/donut_size"
                     android:layout_height="@dimen/donut_size"
@@ -274,6 +274,18 @@
             app:cornerRadius="14dp"
             app:strokeColor="@color/category_b3"
             app:strokeWidth="2dp" />
+
+        <!-- Delete Account Button -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnDeleteAccount"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:layout_marginTop="8dp"
+            android:text="@string/delete_account"
+            android:textColor="@color/category_b3"
+            android:textSize="14sp" />
 
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>

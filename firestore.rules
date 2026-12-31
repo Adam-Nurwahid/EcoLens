@@ -25,6 +25,8 @@ service cloud.firestore {
       allow create: if isOwner(uid) && request.resource.data.ownerUid == uid;
       allow update: if isOwner(uid) && request.resource.data.ownerUid == uid;
 
+      allow delete: if isOwner(uid); // Fitur hapus akun
+
       // SEMENTARA: memindahkan akun lama. Hapus bagian ini setelah semua pengguna pindah.
       allow update: if signedIn()
         && !('ownerUid' in resource.data)
@@ -48,6 +50,8 @@ service cloud.firestore {
 
     match /scanFeedback/{report} {
       allow create: if signedIn() && request.resource.data.uid == request.auth.uid;
+      // Fitur hapus akun: mencari lalu menghapus laporan milik sendiri
+      allow read, delete: if signedIn() && resource.data.uid == request.auth.uid;
     }
   }
 }

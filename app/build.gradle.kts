@@ -14,11 +14,11 @@ plugins {
 }
 
 android {
-    namespace = "com.adam.ecolens"
+    namespace = "com.kilas.ecolens"
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "com.adam.ecolens"
+        applicationId = "com.kilas.ecolens"
         minSdk = 24
         //noinspection OldTargetApi
         targetSdk = 36
